@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1788843234.1116 "/Users/jaegunlee/jagunlee.github.io/cv.tex" "cv.pdf" "cv" 1788843234.69764 0
-  "/Users/jaegunlee/jagunlee.github.io/cv.tex" 1788843233.81756 12146 18883a15eb81523872b13a2b31d761fe ""
+["pdflatex"] 1796053169.48717 "/Users/jaegunlee/jagunlee.github.io/cv.tex" "cv.pdf" "cv" 1796053170.02209 0
+  "/Users/jaegunlee/jagunlee.github.io/cv.tex" 1796053169.06911 12222 a5f40f019fbc24c1b1ba6d3ce3777499 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/fira/fir_i3ioen.enc" 1570828436 2862 216913a462814c3772679fedc1bbde0e ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free1.enc" 1622837620 3042 0e2b14b9be7d01075a4c4591d5d1781b ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free2.enc" 1622837620 2906 e48aa7c95dea478a2e011bcb4f7878c9 ""
@@ -123,9 +123,9 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1752400334 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1752400308 3345741 0d9c2ce85ebacb4324be70d3443f5bff ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "cv.aux" 1788843234.61863 1303 9566047ed09935442cd1ee7c3aceccb7 "pdflatex"
-  "cv.out" 1788843234.61903 1161 73b0012e68c1d3fdc905512638c9f0c2 "pdflatex"
-  "cv.tex" 1788843233.81756 12146 18883a15eb81523872b13a2b31d761fe ""
+  "cv.aux" 1796053169.96212 1303 9566047ed09935442cd1ee7c3aceccb7 "pdflatex"
+  "cv.out" 1796053169.96257 1161 73b0012e68c1d3fdc905512638c9f0c2 "pdflatex"
+  "cv.tex" 1796053169.06911 12222 a5f40f019fbc24c1b1ba6d3ce3777499 ""
   (generated)
   "cv.aux"
   "cv.log"

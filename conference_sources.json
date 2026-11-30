@@ -187,6 +187,22 @@
         "github.io",
         "kit.edu"
       ]
+    },
+    {
+      "acronym": "ICALP",
+      "name": "International Colloquium on Automata, Languages and Programming",
+      "aliases": [
+        "International Colloquium on Automata, Languages and Programming",
+        "International Colloquium on Automata, Languages, and Programming"
+      ],
+      "seriesHomepage": "https://eatcs.org/index.php/future-icalps",
+      "officialDomains": [
+        "eatcs.org",
+        "icalp.org",
+        "icalp.uj.edu.pl",
+        "icalppodcspaa2026.cs.rhul.ac.uk"
+      ],
+      "track": "A"
     }
   ],
   "http": {

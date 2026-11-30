@@ -452,6 +452,31 @@
           "officialSource": "https://sea2027.iti.kit.edu/"
         }
       ]
+    },
+    {
+      "acronym": "ICALP",
+      "name": "International Colloquium on Automata, Languages and Programming (Track A)",
+      "homepage": "https://icalp.uj.edu.pl/home/",
+      "editions": [
+        {
+          "year": 2026,
+          "abstract": "2026-02-03",
+          "submission": "2026-02-06",
+          "notification": "2026-04-20",
+          "cameraReady": "2026-05-11",
+          "conferenceStart": "2026-07-07",
+          "conferenceEnd": "2026-07-10",
+          "location": "Royal Holloway, University of London, Egham, United Kingdom",
+          "source": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/"
+        },
+        {
+          "year": 2027,
+          "conferenceStart": "2027-07-05",
+          "conferenceEnd": "2027-07-09",
+          "location": "Jagiellonian University, Kraków, Poland",
+          "source": "https://icalp.uj.edu.pl/home/"
+        }
+      ]
     }
   ]
 }
