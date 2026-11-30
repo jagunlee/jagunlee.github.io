@@ -1,5 +1,5 @@
 window.CONFERENCE_DATA = {
-  "updated": "2026-10-22",
+  "updated": "2026-11-30",
   "sourceNote": "WikiCFP를 우선 확인하고, 검색되지 않는 학회는 공식 홈페이지를 탐색해 자동 갱신합니다. 확인되지 않은 값은 기존 데이터 또는 추정값으로 유지됩니다.",
   "conferences": [
     {
@@ -31,10 +31,10 @@ window.CONFERENCE_DATA = {
             "conferenceStart",
             "submission"
           ],
-          "source": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2027/important-dates&followup=https://sites.google.com/view/cccg-2027/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1593225456:1792643679914735",
+          "source": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2027/important-dates&followup=https://sites.google.com/view/cccg-2027/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1413041851:1796025703254234",
           "location": "& Travel",
           "sourceType": "official",
-          "officialSource": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2027/important-dates&followup=https://sites.google.com/view/cccg-2027/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1593225456:1792643679914735"
+          "officialSource": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2027/important-dates&followup=https://sites.google.com/view/cccg-2027/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1413041851:1796025703254234"
         },
         {
           "year": 2028,
@@ -43,9 +43,9 @@ window.CONFERENCE_DATA = {
           "cameraReady": "2028-08-12",
           "conferenceStart": "2028-08-12",
           "conferenceEnd": "2028-08-12",
-          "source": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2028/important-dates&followup=https://sites.google.com/view/cccg-2028/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S53656125:1792643680341538",
+          "source": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2028/important-dates&followup=https://sites.google.com/view/cccg-2028/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-383510986:1796025703498403",
           "sourceType": "official",
-          "officialSource": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2028/important-dates&followup=https://sites.google.com/view/cccg-2028/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S53656125:1792643680341538"
+          "officialSource": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2028/important-dates&followup=https://sites.google.com/view/cccg-2028/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-383510986:1796025703498403"
         }
       ]
     },
@@ -158,10 +158,10 @@ window.CONFERENCE_DATA = {
           "cameraReady": "2026-03-24",
           "conferenceStart": "2026-06-02",
           "conferenceEnd": "2026-06-05",
-          "source": "https://www.computational-geometry.org/",
+          "source": "https://www.computational-geometry.org/cg-week/socg/",
           "location": "Rutgers Academic Building – East Wing, New Brunswick, New Jersey, U.S.",
           "sourceType": "official",
-          "officialSource": "https://www.computational-geometry.org/"
+          "officialSource": "https://www.computational-geometry.org/cg-week/socg/"
         },
         {
           "year": 2027,
@@ -177,10 +177,10 @@ window.CONFERENCE_DATA = {
             "notification",
             "submission"
           ],
-          "source": "https://www.computational-geometry.org/",
+          "source": "https://www.computational-geometry.org/cg-week/socg/",
           "location": "미정",
           "sourceType": "official",
-          "officialSource": "https://www.computational-geometry.org/"
+          "officialSource": "https://www.computational-geometry.org/cg-week/socg/"
         }
       ]
     },
@@ -214,12 +214,12 @@ window.CONFERENCE_DATA = {
           "submission": "2026-06-29",
           "conferenceStart": "2026-12-06",
           "conferenceEnd": "2026-12-09",
-          "source": "https://www.algo-door.com/isaac2026/index.html",
+          "source": "https://www.algo-door.com/isaac2026/registration.html",
           "location": "Jinxi Hotel, Hangzhou, China",
           "notification": "2026-09-07",
           "cameraReady": "2026-09-25",
           "sourceType": "official",
-          "officialSource": "https://www.algo-door.com/isaac2026/index.html"
+          "officialSource": "https://www.algo-door.com/isaac2026/registration.html"
         },
         {
           "year": 2027,
@@ -231,10 +231,10 @@ window.CONFERENCE_DATA = {
             "conferenceStart",
             "submission"
           ],
-          "source": "https://www.algo-door.com/isaac2027/news.html",
+          "source": "https://www.algo-door.com/isaac2027/",
           "location": "미정",
           "sourceType": "official",
-          "officialSource": "https://www.algo-door.com/isaac2027/news.html"
+          "officialSource": "https://www.algo-door.com/isaac2027/"
         }
       ]
     },
@@ -283,9 +283,9 @@ window.CONFERENCE_DATA = {
       "editions": [
         {
           "year": 2026,
-          "submission": "2025-09-21",
-          "notification": "2025-11-07",
-          "cameraReady": "2025-11-24",
+          "submission": "2026-09-21",
+          "notification": "2026-11-09",
+          "cameraReady": "2026-11-28",
           "conferenceStart": "2026-03-04",
           "conferenceEnd": "2026-03-06",
           "source": "http://www.walcom-conference.org/summary.php",
@@ -297,7 +297,7 @@ window.CONFERENCE_DATA = {
           "year": 2027,
           "submission": "2026-09-21",
           "notification": "2026-11-09",
-          "cameraReady": "2027-03-24",
+          "cameraReady": "2026-11-28",
           "conferenceStart": "2027-03-24",
           "conferenceEnd": "2027-03-26",
           "source": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers",
@@ -437,17 +437,25 @@ window.CONFERENCE_DATA = {
         },
         {
           "year": 2027,
-          "submission": "2027-02-02",
-          "notification": "2027-07-21",
-          "cameraReady": "2027-06-22",
+          "submission": "2027-02-05",
+          "notification": "2027-04-14",
+          "cameraReady": "2027-05-11",
           "conferenceStart": "2027-06-22",
           "conferenceEnd": "2027-06-24",
-          "estimated": [
-            "cameraReady",
-            "submission"
-          ],
           "source": "https://sea2027.iti.kit.edu/",
           "location": "Karlsruhe Institute of Technology, Karlsruhe, Germany",
+          "sourceType": "official",
+          "officialSource": "https://sea2027.iti.kit.edu/",
+          "abstract": "2027-02-05"
+        },
+        {
+          "year": 2028,
+          "location": "미정",
+          "abstract": "2027-02-05",
+          "submission": "2027-02-05",
+          "notification": "2027-04-14",
+          "cameraReady": "2027-05-11",
+          "source": "https://sea2027.iti.kit.edu/",
           "sourceType": "official",
           "officialSource": "https://sea2027.iti.kit.edu/"
         }
