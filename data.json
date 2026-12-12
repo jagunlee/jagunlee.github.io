@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "sourceNote": "WikiCFP를 우선 확인하고, 검색되지 않는 학회는 공식 홈페이지를 탐색해 자동 갱신합니다. 확인되지 않은 값은 기존 데이터 또는 추정값으로 유지됩니다.",
   "conferences": [
     {
@@ -31,10 +31,10 @@
             "conferenceStart",
             "submission"
           ],
-          "source": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2027/important-dates&followup=https://sites.google.com/view/cccg-2027/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1698056387:1797000944959813",
+          "source": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2027/important-dates&followup=https://sites.google.com/view/cccg-2027/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1564163047:1797086543982616",
           "location": "& Travel",
           "sourceType": "official",
-          "officialSource": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2027/important-dates&followup=https://sites.google.com/view/cccg-2027/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1698056387:1797000944959813"
+          "officialSource": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2027/important-dates&followup=https://sites.google.com/view/cccg-2027/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1564163047:1797086543982616"
         },
         {
           "year": 2028,
@@ -43,9 +43,9 @@
           "cameraReady": "2028-08-12",
           "conferenceStart": "2028-08-12",
           "conferenceEnd": "2028-08-12",
-          "source": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2028/important-dates&followup=https://sites.google.com/view/cccg-2028/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1209881483:1797000945148538",
+          "source": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2028/important-dates&followup=https://sites.google.com/view/cccg-2028/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S436816080:1797086544185805",
           "sourceType": "official",
-          "officialSource": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2028/important-dates&followup=https://sites.google.com/view/cccg-2028/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1209881483:1797000945148538"
+          "officialSource": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2028/important-dates&followup=https://sites.google.com/view/cccg-2028/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S436816080:1797086544185805"
         }
       ]
     },
@@ -288,10 +288,10 @@
           "cameraReady": "2026-11-28",
           "conferenceStart": "2026-03-04",
           "conferenceEnd": "2026-03-06",
-          "source": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027",
+          "source": "http://www.walcom-conference.org/",
           "location": "University of Perugia, Perugia, Italy",
           "sourceType": "official",
-          "officialSource": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027"
+          "officialSource": "http://www.walcom-conference.org/"
         },
         {
           "year": 2027,
@@ -484,9 +484,11 @@
           "conferenceStart": "2027-07-05",
           "conferenceEnd": "2027-07-09",
           "location": "Jagiellonian University, Kraków, Poland",
-          "source": "https://2027.icalp.org/home/#home",
+          "source": "https://2027.icalp.org/track-a/",
           "sourceType": "official",
-          "officialSource": "https://eatcs.org/index.php/future-icalps"
+          "officialSource": "https://2027.icalp.org/track-a/",
+          "submission": "2027-02-10",
+          "notification": "2027-04-20"
         }
       ]
     }
