@@ -203,6 +203,18 @@
         "icalppodcspaa2026.cs.rhul.ac.uk"
       ],
       "track": "A"
+    },
+    {
+      "acronym": "ESA",
+      "name": "European Symposium on Algorithms",
+      "aliases": [
+        "European Symposium on Algorithms"
+      ],
+      "seriesHomepage": "https://algo-conference.org/esa/",
+      "officialDomains": [
+        "algo-conference.org"
+      ],
+      "editionUrlTemplate": "https://algo-conference.org/{year}/esa/"
     }
   ],
   "http": {

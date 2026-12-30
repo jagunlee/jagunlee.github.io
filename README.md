@@ -1,6 +1,6 @@
 # CG Conference Timeline — automatic edition
 
-CCCG, WADS, SWAT, STACS, SODA, SoCG, LATIN, ISAAC, FSTTCS, WALCOM, IWOCA, FOCS, STOC, SEA의 CFP와 개최 일정을 보여주는 정적 웹사이트입니다.
+CCCG, WADS, SWAT, STACS, SODA, SoCG, LATIN, ISAAC, FSTTCS, WALCOM, IWOCA, FOCS, STOC, SEA, ICALP, ESA의 CFP와 개최 일정을 보여주는 정적 웹사이트입니다.
 
 이 버전은 GitHub Pages에 배포하면 **매일 오전 9시 7분(KST)** GitHub Actions가 일정을 확인하고, 검증된 변경만 자동 반영합니다. 별도 유료 서버나 API 키는 필요하지 않습니다.
 
@@ -89,3 +89,7 @@ python scripts/build_single_html.py
 └── .github/workflows/
     └── daily-update.yml
 ```
+
+### ESA
+
+ESA uses the official ALGO edition-specific ESA page. Unannounced dates remain blank; the updater does not reuse dates from another year or another ALGO event.

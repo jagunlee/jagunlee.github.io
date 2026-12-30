@@ -953,6 +953,89 @@ def icalp_track_a_candidate(client, conference, conf, year, wiki):
     return candidate if candidate.values or candidate.location else None
 
 
+
+def esa_official_candidate(client: HttpClient, conf: dict[str, Any], year: int) -> Candidate | None:
+    """Read the official ESA edition; never borrow other ALGO events or years."""
+    base_url = f"https://algo-conference.org/{year}/"
+    edition_url = conf["editionUrlTemplate"].format(year=year)
+
+    def trusted_edition(url: str) -> bool:
+        parsed = urlparse(url)
+        return (
+            parsed.scheme == "https"
+            and domain(url) == "algo-conference.org"
+            and bool(re.match(rf"^/{year}/esa(?:-{year})?(?:/|$)", parsed.path, re.I))
+        )
+
+    def parse_edition(result: FetchResult | None) -> Candidate | None:
+        if not result or not trusted_edition(result.url) or "html" not in result.content_type.lower():
+            return None
+        soup = BeautifulSoup(result.text, "html.parser")
+        titles = ([soup.title.get_text(" ", strip=True)] if soup.title else []) + [
+            tag.get_text(" ", strip=True) for tag in soup.find_all(["h1", "h2", "h3"])[:12]
+        ]
+        if not any(re.search(rf"\b(?:ESA|European Symposium on Algorithms)\s+{year}\b", title, re.I)
+                   for title in titles):
+            return None
+        for tag in soup.find_all(["del", "s", "strike"]):
+            tag.decompose()
+        candidate = Candidate("official", result.url, official_url=result.url)
+        matches: dict[str, set[str]] = {}
+        for block in page_blocks(soup):
+            if re.search(r"\b(?:TBD|TBA|to be announced|to be determined|workshops?)\b", block, re.I):
+                continue
+            # Read only the labelled line. Do not borrow a date from the next row.
+            for field_name in ("abstract", "submission", "notification", "cameraReady"):
+                if not any(re.match(pattern, block, re.I) for pattern in LABEL_PATTERNS[field_name]):
+                    continue
+                if field_name == "submission" and re.search(r"\babstract\b|camera.ready|final\s+submission", block, re.I):
+                    continue
+                dates = extract_dates(block, year, {year})
+                if len(dates) == 1:
+                    matches.setdefault(field_name, set()).add(iso(dates[0]))
+            if any(re.match(pattern, block, re.I) for pattern in LABEL_PATTERNS["conference"]):
+                dates = extract_dates(block, year, {year})
+                if len(dates) == 2 and dates[0] <= dates[1]:
+                    matches.setdefault("conferenceStart", set()).add(iso(dates[0]))
+                    matches.setdefault("conferenceEnd", set()).add(iso(dates[1]))
+            if any(re.match(pattern, block, re.I) for pattern in LABEL_PATTERNS["location"]):
+                loc = clean_location(block)
+                if loc:
+                    matches.setdefault("location", set()).add(loc)
+        for key, values in matches.items():
+            if len(values) == 1:
+                value = next(iter(values))
+                if key == "location":
+                    candidate.location = value
+                else:
+                    candidate.values[key] = value
+                candidate.confidence[key] = 0.93
+        if candidate.values.get("abstract", "") > candidate.values.get("submission", "9999"):
+            candidate.values.pop("abstract", None)
+            candidate.values.pop("submission", None)
+        if candidate.values.get("submission", "") > candidate.values.get("notification", "9999"):
+            candidate.values.pop("submission", None)
+            candidate.values.pop("notification", None)
+        return candidate if candidate.values or candidate.location else None
+
+    candidate = parse_edition(client.get(edition_url))
+    if candidate:
+        return candidate
+    # ALGO's annual homepage may link the ESA edition under an alternate URL.
+    index = client.get(base_url)
+    if not index or domain(index.url) != "algo-conference.org":
+        return None
+    soup = BeautifulSoup(index.text, "html.parser")
+    for url, label in external_links(soup, index.url):
+        if trusted_edition(url) and url != edition_url and (
+            re.search(r"\bESA\b|European Symposium on Algorithms", label, re.I)
+        ):
+            candidate = parse_edition(client.get(url))
+            if candidate:
+                return candidate
+    return None
+
+
 def run(args: argparse.Namespace) -> int:
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     original = json.loads(DATA_PATH.read_text(encoding="utf-8"))
@@ -983,16 +1066,19 @@ def run(args: argparse.Namespace) -> int:
         for year in target_years(conf, conference, int(config.get("horizonYears", 3))):
             logging.info("Checking %s %s", conf["acronym"], year)
             try:
-                event_url = search_wikicfp(client, config["wikicfp"], conf, year)
-                wiki = parse_wikicfp_event(client, event_url, conf, year) if event_url else None
-                if conf["acronym"] == "ICALP":
-                    candidate = icalp_track_a_candidate(client, conference, conf, year, wiki)
+                if conf["acronym"] == "ESA":
+                    candidate = esa_official_candidate(client, conf, year)
                 else:
-                    official_result = discover_official_page(
-                        client, conference, conf, year, wiki.official_url if wiki else None
-                    )
-                    official = parse_official_page(official_result, conf, year) if official_result else None
-                    candidate = merge_candidates(wiki, official)
+                    event_url = search_wikicfp(client, config["wikicfp"], conf, year)
+                    wiki = parse_wikicfp_event(client, event_url, conf, year) if event_url else None
+                    if conf["acronym"] == "ICALP":
+                        candidate = icalp_track_a_candidate(client, conference, conf, year, wiki)
+                    else:
+                        official_result = discover_official_page(
+                            client, conference, conf, year, wiki.official_url if wiki else None
+                        )
+                        official = parse_official_page(official_result, conf, year) if official_result else None
+                        candidate = merge_candidates(wiki, official)
                 if candidate:
                     apply_candidate(conference, year, candidate, changes, conflicts)
                 else:

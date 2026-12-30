@@ -160,7 +160,11 @@
   function getFilteredEditions(conference) {
     if (!state.hidePast) return conference.editions;
     const today = todayUtc();
-    return conference.editions.filter((edition) => editionLastDate(edition) >= today);
+    return conference.editions.filter((edition) =>
+      dateFields.some((field) => edition[field])
+        ? editionLastDate(edition) >= today
+        : edition.year >= today.getUTCFullYear()
+    );
   }
 
   function hasSubmissionWithinDays(conference, days) {
@@ -359,6 +363,7 @@
   }
 
   function renderEditionItems(lane, conference, edition, top, pxPerDay) {
+    if (!dateFields.some((field) => edition[field])) return;
     const sourceLabel = `${conference.acronym} ${edition.year}`;
 
     if (edition.abstract && edition.submission) {
@@ -568,7 +573,7 @@
             <span class="location-icon" aria-hidden="true">⌖</span>
             <span>${escapeHtml(edition.location || "미정")}</span>
           </p>
-          <dl class="date-list">${dates}</dl>
+          <dl class="date-list">${dates || "<div><dt>일정</dt><dd>미발표</dd></div>"}</dl>
           <div class="edition-footer">
             <button type="button" data-ics-conference="${escapeHtml(conference.acronym)}" data-ics-year="${edition.year}">ICS 저장</button>
             <a href="${escapeHtml(edition.source || conference.homepage)}" target="_blank" rel="noopener noreferrer">일정 출처 ↗</a>

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sourceNote": "WikiCFP를 우선 확인하고, 검색되지 않는 학회는 공식 홈페이지를 탐색해 자동 갱신합니다. 확인되지 않은 값은 기존 데이터 또는 추정값으로 유지됩니다.",
   "conferences": [
     {
@@ -490,6 +490,30 @@
           "officialSource": "https://2027.icalp.org/track-a/",
           "submission": "2027-02-10",
           "notification": "2027-04-20"
+        }
+      ]
+    },
+    {
+      "acronym": "ESA",
+      "name": "European Symposium on Algorithms",
+      "homepage": "https://algo-conference.org/esa/",
+      "editions": [
+        {
+          "year": 2026,
+          "abstract": "2026-04-21",
+          "submission": "2026-04-23",
+          "notification": "2026-06-26",
+          "conferenceStart": "2026-08-31",
+          "conferenceEnd": "2026-09-04",
+          "location": "L'Aquila, Italy",
+          "source": "https://algo-conference.org/2026/esa/",
+          "sourceType": "official",
+          "officialSource": "https://algo-conference.org/2026/esa/"
+        },
+        {
+          "year": 2027,
+          "location": "미정",
+          "source": "https://algo-conference.org/2027/"
         }
       ]
     }
