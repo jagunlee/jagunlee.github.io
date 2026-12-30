@@ -144,7 +144,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(conf,original)
 
     def test_verified_change_updates_only_its_field_and_preserves_main_event(self):
-        conf={"acronym":"IWOCA","editions":[{"year":2027,"submission":"2027-02-15","conferenceStart":"2027-06-21","conferenceEnd":"2027-06-23","protectedFields":["conferenceStart","conferenceEnd"]}]}
+        conf={"acronym":"IWOCA","editions":[{"year":2027,"submission":"2027-02-15","conferenceStart":"2027-06-21","conferenceEnd":"2027-06-23","deadlineCutoffs":{"submission":{"date":"2027-02-15","zone":"AoE","source":"https://kam.mff.cuni.cz/conferences/iwoca27/"}},"protectedFields":["conferenceStart","conferenceEnd"]}]}
         url="https://kam.mff.cuni.cz/conferences/iwoca27/"
         candidate=updater.Candidate("official",url,official_url=url,values={"submission":"2027-02-19","conferenceEnd":"2027-06-25"})
         self.assertTrue(updater.apply_verified_candidate(conf,2027,candidate,[],[]))
@@ -152,6 +152,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(ed["submission"],"2027-02-19")
         self.assertEqual(ed["conferenceEnd"],"2027-06-23")
         self.assertEqual(ed["fieldSources"]["submission"],url)
+        self.assertNotIn("deadlineCutoffs",ed)
 
 
 

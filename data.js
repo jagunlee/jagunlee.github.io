@@ -433,7 +433,19 @@ window.CONFERENCE_DATA = {
           "protectedFields": [
             "conferenceStart",
             "conferenceEnd"
-          ]
+          ],
+          "deadlineCutoffs": {
+            "abstract": {
+              "date": "2027-02-08",
+              "zone": "AoE",
+              "source": "https://kam.mff.cuni.cz/conferences/iwoca27/"
+            },
+            "submission": {
+              "date": "2027-02-15",
+              "zone": "AoE",
+              "source": "https://kam.mff.cuni.cz/conferences/iwoca27/"
+            }
+          }
         }
       ]
     },
@@ -621,6 +633,13 @@ window.CONFERENCE_DATA = {
             "conferenceStart": "https://eatcs.org/index.php/future-icalps",
             "conferenceEnd": "https://eatcs.org/index.php/future-icalps",
             "location": "https://eatcs.org/index.php/future-icalps"
+          },
+          "deadlineCutoffs": {
+            "submission": {
+              "date": "2027-02-10",
+              "zone": "AoE",
+              "source": "https://2027.icalp.org/track-a/"
+            }
           }
         }
       ]

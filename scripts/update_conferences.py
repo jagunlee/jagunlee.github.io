@@ -1321,6 +1321,9 @@ def apply_verified_candidate(conference: dict[str, Any], year: int, candidate: C
         source=getattr(candidate,"field_sources",{}).get(k,candidate.source_url)
         changes.append({"conference":conference["acronym"],"year":year,"field":k,"old":old.get(k),"new":v,"source":source})
         old[k]=v;sources[k]=source;changed=True
+        cutoffs=old.get("deadlineCutoffs",{})
+        cutoffs.pop(k,None)
+        if not cutoffs:old.pop("deadlineCutoffs",None)
     if location and old.get("location")!=location:
         source=getattr(candidate,"field_sources",{}).get("location",candidate.official_url)
         old["location"]=location;sources["location"]=source;changed=True

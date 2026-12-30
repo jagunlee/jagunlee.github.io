@@ -37,6 +37,9 @@ jobs:
       - name: Run parser tests
         run: python tests/test_parser.py
 
+      - name: Run deadline display tests
+        run: node tests/test_deadlines.js
+
       - name: Check official sites (WikiCFP discovery only)
         shell: bash
         run: |

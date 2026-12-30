@@ -78,8 +78,7 @@
     return new Date(Date.UTC(year, month - 1, day));
   }
 
-  function todayUtc() {
-    const now = new Date();
+  function todayUtc(now = new Date()) {
     return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
   }
 
@@ -143,11 +142,52 @@
     return new Date(Math.min(...values.map(Number)));
   }
 
-  function getUpcomingSubmission(conference, after = todayUtc()) {
-    return conference.editions
-      .filter((edition) => edition.submission && parseDate(edition.submission) >= after)
-      .map((edition) => ({ conference, edition, date: parseDate(edition.submission) }))
-      .sort((a, b) => a.date - b.date)[0] || null;
+  // Organizer dates remain date-only timeline coordinates. Verified AoE
+  // metadata is tied to the exact source date; a changed date invalidates it.
+  function cutoffExclusive(edition, field) {
+    const metadata = edition.deadlineCutoffs?.[field];
+    if (!edition[field] || metadata?.date !== edition[field] ||
+        metadata.zone !== "AoE" || metadata.source !== edition.fieldSources?.[field]) return null;
+    return new Date(parseDate(metadata.date).getTime() + 36 * 60 * 60 * 1000);
+  }
+
+  function cutoffDescription(edition, field) {
+    const cutoff = cutoffExclusive(edition, field);
+    if (!cutoff) return ["abstract", "submission"].includes(field) ? "시간대 미확인" : "";
+    const kst = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", month: "numeric", day: "numeric",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).format(new Date(cutoff.getTime() - 60_000));
+    return `AoE · 한국시간 ${kst}`;
+  }
+
+  function upcomingDeadlines(conference, fields = ["abstract", "submission"], now = new Date()) {
+    const today = todayUtc(now);
+    return conference.editions.flatMap((edition) => fields.flatMap((field) => {
+      if (!edition[field]) return [];
+      const date = parseDate(edition[field]);
+      const cutoff = cutoffExclusive(edition, field);
+      if (cutoff ? now >= cutoff : date < today) return [];
+      return [{ conference, edition, field, date, cutoff,
+        order: cutoff?.getTime() ?? date.getTime() }];
+    })).sort((a, b) => a.order - b.order);
+  }
+
+  function getUpcomingDeadline(conference, now = new Date()) {
+    return upcomingDeadlines(conference, undefined, now)[0] || null;
+  }
+
+  function deadlineDays(item, now = new Date()) {
+    return Math.max(0, diffDays(todayUtc(now), item.date));
+  }
+
+  function deadlineKind(field) {
+    return field === "abstract" ? "초록" : "논문";
+  }
+
+  function deadlineBadge(item, now = new Date()) {
+    const days = deadlineDays(item, now);
+    return days === 0 ? "D-day" : `D-${days}`;
   }
 
   function getUpcomingConference(conference, after = todayUtc()) {
@@ -167,13 +207,9 @@
     );
   }
 
-  function hasSubmissionWithinDays(conference, days) {
-    const today = todayUtc();
-    return conference.editions.some((edition) => {
-      if (!edition.submission) return false;
-      const remaining = diffDays(today, parseDate(edition.submission));
-      return remaining >= 0 && remaining <= days;
-    });
+  function hasSubmissionWithinDays(conference, days, now = new Date()) {
+    return upcomingDeadlines(conference, ["submission"], now)
+      .some((item) => deadlineDays(item, now) <= days);
   }
 
   function getVisibleConferences() {
@@ -194,8 +230,8 @@
         const bDate = getUpcomingConference(b)?.date.getTime() ?? infinity;
         return aDate - bDate || a.acronym.localeCompare(b.acronym);
       }
-      const aDate = getUpcomingSubmission(a)?.date.getTime() ?? infinity;
-      const bDate = getUpcomingSubmission(b)?.date.getTime() ?? infinity;
+      const aDate = getUpcomingDeadline(a)?.order ?? infinity;
+      const bDate = getUpcomingDeadline(b)?.order ?? infinity;
       return aDate - bDate || a.acronym.localeCompare(b.acronym);
     });
     return conferences;
@@ -309,10 +345,9 @@
     label.setAttribute("role", "button");
     label.setAttribute("aria-label", `${conference.acronym} 상세 일정 열기`);
 
-    const upcoming = getUpcomingSubmission(conference);
-    const days = upcoming ? diffDays(todayUtc(), upcoming.date) : null;
+    const upcoming = getUpcomingDeadline(conference);
     const chip = upcoming
-      ? `<span class="next-chip">D-${days}<br>${formatCompact(upcoming.date).slice(5)}</span>`
+      ? `<span class="next-chip">${deadlineKind(upcoming.field)} ${deadlineBadge(upcoming)}<br>${formatCompact(upcoming.date).slice(5)}</span>`
       : '<span class="next-chip">마감<br>미정</span>';
 
     label.innerHTML = `
@@ -489,23 +524,21 @@
   }
 
   function updateSummary(visible) {
-    const today = todayUtc();
+    const now = new Date();
     const upcoming = dataset.conferences
-      .flatMap((conference) => conference.editions
-        .filter((edition) => edition.submission && parseDate(edition.submission) >= today)
-        .map((edition) => ({ conference, edition, date: parseDate(edition.submission) })))
-      .sort((a, b) => a.date - b.date);
+      .flatMap((conference) => upcomingDeadlines(conference, undefined, now))
+      .sort((a, b) => a.order - b.order);
 
     if (upcoming[0]) {
-      const days = diffDays(today, upcoming[0].date);
-      els.nextDeadlineName.textContent = `${upcoming[0].conference.acronym} ${upcoming[0].edition.year}`;
-      els.nextDeadlineDate.textContent = `${formatDate(upcoming[0].date, { short: true, weekday: true })} · D-${days}`;
+      const item = upcoming[0];
+      els.nextDeadlineName.textContent = `${item.conference.acronym} ${item.edition.year} · ${deadlineKind(item.field)}`;
+      els.nextDeadlineDate.textContent = `${formatDate(item.date, { short: true, weekday: true })} · ${deadlineBadge(item, now)} · ${cutoffDescription(item.edition, item.field)}`;
     } else {
       els.nextDeadlineName.textContent = "등록된 마감 없음";
-      els.nextDeadlineDate.textContent = "data.js에서 일정을 추가하세요";
+      els.nextDeadlineDate.textContent = "공식 일정 발표 대기";
     }
 
-    els.deadline90Count.textContent = String(upcoming.filter((item) => diffDays(today, item.date) <= 90).length);
+    els.deadline90Count.textContent = String(dataset.conferences.filter((conference) => hasSubmissionWithinDays(conference, 90, now)).length);
     els.deadline90FilterButton.classList.toggle("active", state.within90Days);
     els.deadline90FilterButton.setAttribute("aria-pressed", String(state.within90Days));
     els.deadline90FilterButton.title = state.within90Days
@@ -566,7 +599,7 @@
         .map((field) => `
           <div class="${isEstimated(edition, field) ? "estimated-date" : ""}">
             <dt>${fieldLabels[field]}</dt>
-            <dd>${escapeHtml(formatDate(edition[field], { short: true, weekday: true }))}${edition.fieldSources?.[field] ? ` <a href="${escapeHtml(edition.fieldSources[field])}" target="_blank" rel="noopener noreferrer">출처</a>` : ""}</dd>
+            <dd>${escapeHtml(formatDate(edition[field], { short: true, weekday: true }))}${cutoffDescription(edition, field) ? ` · ${escapeHtml(cutoffDescription(edition, field))}` : ""}${edition.fieldSources?.[field] ? ` <a href="${escapeHtml(edition.fieldSources[field])}" target="_blank" rel="noopener noreferrer">출처</a>` : ""}</dd>
           </div>
         `).join("");
       const hasEstimate = Boolean(edition.estimated?.length);
@@ -651,8 +684,8 @@
       ].join("\r\n"));
     };
 
-    if (edition.abstract) addAllDay(edition.abstract, `${conference.acronym} ${edition.year} 초록 마감`, conference.name);
-    if (edition.submission) addAllDay(edition.submission, `${conference.acronym} ${edition.year} 논문 마감`, conference.name);
+    if (edition.abstract) addAllDay(edition.abstract, `${conference.acronym} ${edition.year} 초록 마감`, `${conference.name} · ${cutoffDescription(edition, "abstract")}`);
+    if (edition.submission) addAllDay(edition.submission, `${conference.acronym} ${edition.year} 논문 마감`, `${conference.name} · ${cutoffDescription(edition, "submission")}`);
     if (edition.notification) addAllDay(edition.notification, `${conference.acronym} ${edition.year} 결과 발표`, conference.name);
     if (edition.cameraReady) addAllDay(edition.cameraReady, `${conference.acronym} ${edition.year} 최종본 마감`, conference.name);
     if (edition.conferenceStart && edition.conferenceEnd) {
