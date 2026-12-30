@@ -20,8 +20,16 @@
       ],
       "seriesHomepage": "https://cccg.ca/",
       "officialDomains": [
-        "cccg.ca",
-        "sites.google.com"
+        "cg.cs.carleton.ca",
+        "cccg.ca"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://sites.google.com/view/cccg-2026/important-dates"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://sites.google.com/view/cccg-{year}/important-dates"
       ]
     },
     {
@@ -35,7 +43,8 @@
       "officialDomains": [
         "wads.org"
       ],
-      "years": "odd"
+      "years": "odd",
+      "editionUrls": {}
     },
     {
       "acronym": "SWAT",
@@ -49,7 +58,15 @@
         "swat-symposium.org",
         "compute.dtu.dk"
       ],
-      "years": "even"
+      "years": "even",
+      "editionUrls": {
+        "2026": [
+          "https://swat2026.compute.dtu.dk/"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://swat{year}.compute.dtu.dk/"
+      ]
     },
     {
       "acronym": "STACS",
@@ -57,12 +74,24 @@
       "aliases": [
         "Symposium on Theoretical Aspects of Computer Science"
       ],
-      "seriesHomepage": "https://stacs-conf.org/",
+      "seriesHomepage": "https://www.stacs-conf.org/",
       "officialDomains": [
         "stacs-conf.org",
         "dagstuhl.de",
         "gwdg.de",
-        "imag.fr"
+        "imag.fr",
+        "irif.fr"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://stacs2026.imag.fr/"
+        ],
+        "2027": [
+          "https://events.gwdg.de/event/1460/"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://stacs{year}.imag.fr/"
       ]
     },
     {
@@ -75,6 +104,19 @@
       "seriesHomepage": "https://www.siam.org/conferences-events/siam-conferences/",
       "officialDomains": [
         "siam.org"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://www.siam.org/conferences-events/past-event-archive/soda26/"
+        ],
+        "2027": [
+          "https://www.siam.org/conferences-events/siam-conferences/soda27/",
+          "https://www.siam.org/conferences-events/siam-conferences/soda27/submissions/",
+          "https://sites.google.com/view/soda2027cameraready/home"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://www.siam.org/conferences-events/siam-conferences/soda{yy}/"
       ]
     },
     {
@@ -88,6 +130,17 @@
       "seriesHomepage": "https://www.computational-geometry.org/",
       "officialDomains": [
         "computational-geometry.org"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://cgweek26.computational-geometry.org/contribute/"
+        ],
+        "2027": [
+          "https://cgweek27.computational-geometry.org/contribute/"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://cgweek{yy}.computational-geometry.org/contribute/"
       ]
     },
     {
@@ -97,12 +150,21 @@
         "Latin American Symposium on Theoretical Informatics",
         "Latin American Theoretical Informatics Symposium"
       ],
-      "seriesHomepage": "https://latinsymposium.org/",
+      "seriesHomepage": "https://latintcs.org/",
       "officialDomains": [
+        "latintcs.org",
         "latinsymposium.org",
         "ufsc.br"
       ],
-      "years": "even"
+      "years": "even",
+      "editionUrls": {
+        "2026": [
+          "https://latin2026.ufsc.br/"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://latin{year}.ufsc.br/"
+      ]
     },
     {
       "acronym": "ISAAC",
@@ -110,9 +172,18 @@
       "aliases": [
         "International Symposium on Algorithms and Computation"
       ],
-      "seriesHomepage": "https://www.algo-door.com/isaac/",
+      "seriesHomepage": "https://www.kurims.kyoto-u.ac.jp/isaac/ISAAC.html",
       "officialDomains": [
-        "algo-door.com"
+        "algo-door.com",
+        "kurims.kyoto-u.ac.jp"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://www.algo-door.com/isaac2026/"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://www.algo-door.com/isaac{year}/"
       ]
     },
     {
@@ -124,6 +195,14 @@
       "seriesHomepage": "https://www.fsttcs.org.in/",
       "officialDomains": [
         "fsttcs.org.in"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://www.fsttcs.org.in/2026/"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://www.fsttcs.org.in/{year}/"
       ]
     },
     {
@@ -133,10 +212,21 @@
         "Workshop on Algorithms and Computation",
         "International Conference and Workshops on Algorithms and Computation"
       ],
-      "seriesHomepage": "https://www.walcom.org/",
+      "seriesHomepage": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027",
       "officialDomains": [
-        "walcom.org"
-      ]
+        "walcom.org",
+        "walcom-conference.org",
+        "diei.unipg.it",
+        "ntnu.edu.tw"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://mozart.diei.unipg.it/walcom2026/cfp.html"
+        ],
+        "2027": [
+          "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers"
+        ]
+      }
     },
     {
       "acronym": "IWOCA",
@@ -144,9 +234,23 @@
       "aliases": [
         "International Workshop on Combinatorial Algorithms"
       ],
-      "seriesHomepage": "https://iwoca.org/",
+      "seriesHomepage": "https://kam.mff.cuni.cz/conferences/iwoca27/",
       "officialDomains": [
-        "iwoca.org"
+        "iwoca.org",
+        "limos.fr",
+        "kam.mff.cuni.cz"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://iwoca2026.limos.fr/index.php"
+        ],
+        "2027": [
+          "https://kam.mff.cuni.cz/conferences/iwoca27/",
+          "https://kam.mff.cuni.cz/conferences/iwoca27/cfp.html"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://iwoca{year}.limos.fr/"
       ]
     },
     {
@@ -159,7 +263,16 @@
       "seriesHomepage": "https://ieee-focs.org/",
       "officialDomains": [
         "ieee-focs.org",
+        "focs.computer.org",
         "computer.org"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://focs.computer.org/2026/call-for-papers-2/"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://focs.computer.org/{year}/"
       ]
     },
     {
@@ -173,6 +286,17 @@
       "officialDomains": [
         "acm-stoc.org",
         "acm.org"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://acm-stoc.org/stoc2026/stoc2026-cfp.html"
+        ],
+        "2027": [
+          "https://acm-stoc.org/stoc2027/stoc2027-cfp.html"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://acm-stoc.org/stoc{year}/stoc{year}-cfp.html"
       ]
     },
     {
@@ -182,10 +306,23 @@
         "Symposium on Experimental Algorithms",
         "International Symposium on Experimental Algorithms"
       ],
-      "seriesHomepage": "https://sea-symposium.github.io/",
+      "seriesHomepage": "https://sea2027.iti.kit.edu/",
       "officialDomains": [
-        "github.io",
-        "kit.edu"
+        "kit.edu",
+        "sea-symposium.github.io",
+        "sea2026.github.io"
+      ],
+      "editionUrls": {
+        "2026": [
+          "https://sea2026.github.io/"
+        ],
+        "2027": [
+          "https://sea2027.iti.kit.edu/"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://sea{year}.github.io/",
+        "https://sea{year}.iti.kit.edu/"
       ]
     },
     {
@@ -202,7 +339,19 @@
         "icalp.uj.edu.pl",
         "icalppodcspaa2026.cs.rhul.ac.uk"
       ],
-      "track": "A"
+      "track": "A",
+      "editionUrls": {
+        "2026": [
+          "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/"
+        ],
+        "2027": [
+          "https://2027.icalp.org/track-a/",
+          "https://icalp.uj.edu.pl/home/"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://{year}.icalp.org/track-a/"
+      ]
     },
     {
       "acronym": "ESA",
@@ -214,12 +363,20 @@
       "officialDomains": [
         "algo-conference.org"
       ],
-      "editionUrlTemplate": "https://algo-conference.org/{year}/esa/"
+      "editionUrlTemplate": "https://algo-conference.org/{year}/esa/",
+      "editionUrls": {
+        "2026": [
+          "https://algo-conference.org/2026/esa/"
+        ]
+      },
+      "editionUrlTemplates": [
+        "https://algo-conference.org/{year}/esa/"
+      ]
     }
   ],
   "http": {
-    "connectTimeoutSeconds": 8,
-    "readTimeoutSeconds": 15,
-    "maxAttempts": 2
+    "connectTimeoutSeconds": 4,
+    "readTimeoutSeconds": 8,
+    "maxAttempts": 1
   }
 }

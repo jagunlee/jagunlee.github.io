@@ -6,15 +6,13 @@ CCCG, WADS, SWAT, STACS, SODA, SoCG, LATIN, ISAAC, FSTTCS, WALCOM, IWOCA, FOCS, 
 
 ## 자동 수집 순서
 
-1. WikiCFP에서 `학회 약어 + 연도`를 검색합니다.
-2. 약어, 연도, 정식 학회명 일치도를 검사해 동명이인 행사를 제외합니다.
-3. WikiCFP 항목에 공식 홈페이지 링크가 있으면 그 페이지를 함께 검사합니다.
-4. WikiCFP에서 검색되지 않으면 기존 시리즈 홈페이지에서 해당 연도의 링크를 탐색합니다.
-5. 그래도 찾지 못하면 DuckDuckGo HTML 검색으로 공식 홈페이지 후보를 찾습니다.
-6. 공식 도메인, 학회명, 약어, 연도를 검증한 뒤 날짜와 장소를 추출합니다.
-7. 새 정보가 모호하거나 기존 확정값과 충돌하면 자동으로 덮어쓰지 않고 기존 값을 유지합니다.
-
-WADS처럼 WikiCFP에서 현재 연도가 검색되지 않는 학회는 `https://www.wads.org/`를 시작점으로 연도별 공식 페이지를 찾습니다.
+1. 확인된 공식 연도별 홈페이지와 학회 시리즈에서 CFP를 확인합니다.
+2. 학회명·연도·공식 도메인을 검증합니다. 로그인 화면과 다른 연도 페이지는 제외합니다.
+3. 공식 홈페이지가 아직 발견되지 않을 때만 WikiCFP와 검색을 이용해 공식 링크를 찾습니다.
+4. 초록, 논문, 결과 발표, 최종본, 개최 일정은 각각 해당 줄에서 독립적으로 추출합니다.
+5. 서로 다른 값이 발견되거나 날짜 순서가 맞지 않으면 기존 확정값을 유지합니다.
+6. 미발표 일정은 빈칸으로 유지합니다. 종료된 과거 학회는 다시 덮어쓰지 않습니다.
+7. 검증된 날짜별 출처를 저장하고 data.js 및 단일 HTML을 갱신합니다.
 
 ## WikiCFP 이용 방식
 
@@ -65,7 +63,7 @@ python scripts/build_single_html.py
 
 ## 안전장치와 한계
 
-- WikiCFP는 사용자 기여 데이터이므로 공식 홈페이지에서 찾은 값을 우선합니다.
+- WikiCFP는 공식 링크 탐색에만 사용하고 날짜값을 직접 반영하지 않습니다.
 - 날짜 추출이 애매하면 기존 값이 유지됩니다.
 - PDF 안에만 CFP가 있거나, JavaScript로만 내용을 표시하거나, 봇 접속을 차단하는 사이트는 자동 추출에 실패할 수 있습니다.
 - 실패한 학회는 Actions 실행 요약의 `failures`에 기록되고 다른 학회 업데이트는 계속 진행됩니다.
@@ -93,3 +91,9 @@ python scripts/build_single_html.py
 ### ESA
 
 ESA uses the official ALGO edition-specific ESA page. Unannounced dates remain blank; the updater does not reuse dates from another year or another ALGO event.
+
+## Date verification policy (2026-12-30)
+
+All 16 conferences were audited against organizer/official pages. Each confirmed field stores a source URL; unknown fields are blank, not projected from earlier years. The daily updater uses WikiCFP only to discover official sites, verifies the event identity/year, reads labelled rows independently, rejects conflicting or chronologically impossible dates, and retains confirmed archive data. In particular, the main conference dates may be narrower than workshop/AI-day programs (STACS, IWOCA, STOC, ISAAC, FSTTCS). The portable HTML is rebuilt with the same dataset each day.
+
+A narrow, non-writing check: `python scripts/update_conferences.py --conference SEA --year 2027 --dry-run`. If an official page is unavailable or conflicting, the report records it without overwriting the dataset. Main-event dates explicitly distinguished from a wider program are protected from subsequent ambiguous umbrella dates.

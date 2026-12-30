@@ -379,6 +379,10 @@
       appendMarker(lane, "abstract", edition.abstract, top + 8, tooltipHtml(sourceLabel, "초록 등록", edition.abstract, null, isEstimated(edition, "abstract")), () => openDetails(conference, edition.year), pxPerDay, isEstimated(edition, "abstract"));
     }
 
+    if (edition.abstract && !edition.submission) {
+      appendMarker(lane, "abstract", edition.abstract, top + 8, tooltipHtml(sourceLabel, "\ucd08\ub85d \ub9c8\uac10", edition.abstract, null, false), () => openDetails(conference, edition.year), pxPerDay, false);
+    }
+
     if (edition.submission && edition.notification) {
       appendRange(lane, {
         type: "review",
@@ -417,6 +421,9 @@
       label.innerHTML = `${escapeHtml(conference.acronym)} <span class="track-year">${edition.year}</span>`;
       lane.appendChild(label);
     } else {
+      if (edition.conferenceStart) {
+        appendMarker(lane, "conference", edition.conferenceStart, top + 8, tooltipHtml(sourceLabel, "\ud559\ud68c \uc2dc\uc791 (\uc885\ub8cc\uc77c \ubbf8\uc815)", edition.conferenceStart, null, false), () => openDetails(conference, edition.year), pxPerDay, false);
+      }
       const label = document.createElement("span");
       label.className = "track-label";
       label.style.left = `${Math.max(4, dateToX(editionFirstDate(edition), pxPerDay) - 2)}px`;
@@ -559,7 +566,7 @@
         .map((field) => `
           <div class="${isEstimated(edition, field) ? "estimated-date" : ""}">
             <dt>${fieldLabels[field]}</dt>
-            <dd>${escapeHtml(formatDate(edition[field], { short: true, weekday: true }))}</dd>
+            <dd>${escapeHtml(formatDate(edition[field], { short: true, weekday: true }))}${edition.fieldSources?.[field] ? ` <a href="${escapeHtml(edition.fieldSources[field])}" target="_blank" rel="noopener noreferrer">출처</a>` : ""}</dd>
           </div>
         `).join("");
       const hasEstimate = Boolean(edition.estimated?.length);
@@ -575,7 +582,7 @@
           </p>
           <dl class="date-list">${dates || "<div><dt>일정</dt><dd>미발표</dd></div>"}</dl>
           <div class="edition-footer">
-            <button type="button" data-ics-conference="${escapeHtml(conference.acronym)}" data-ics-year="${edition.year}">ICS 저장</button>
+            ${fields.some((field) => edition[field] && field !== "conferenceStart" && field !== "conferenceEnd") || (edition.conferenceStart && edition.conferenceEnd) ? `<button type="button" data-ics-conference="${escapeHtml(conference.acronym)}" data-ics-year="${edition.year}">ICS 저장</button>` : ""}
             <a href="${escapeHtml(edition.source || conference.homepage)}" target="_blank" rel="noopener noreferrer">일정 출처 ↗</a>
           </div>
         </article>

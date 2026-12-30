@@ -411,13 +411,14 @@ def find_context_dates(
     blocks: list[str], patterns: tuple[str, ...], year: int, *, conference: bool = False
 ) -> tuple[list[datetime], str | None]:
     allowed = {year} if conference else {year - 1, year}
-    for index, block in enumerate(blocks):
+    for block in blocks:
         if not any(re.search(pattern, block, re.I) for pattern in patterns):
             continue
-        context = " | ".join(blocks[index : min(len(blocks), index + 3)])
-        dates = extract_dates(context, year, allowed)
+        if patterns == LABEL_PATTERNS["submission"] and re.search(r"\babstract\b|camera.ready|poster|workshop", block, re.I):
+            continue
+        dates = extract_dates(block, year, allowed)
         if dates:
-            return dates, context
+            return dates, block
     return [], None
 
 
@@ -1036,6 +1037,303 @@ def esa_official_candidate(client: HttpClient, conf: dict[str, Any], year: int) 
     return None
 
 
+
+def edition_identity(result: FetchResult, conf: dict[str, Any], year: int) -> bool:
+    """A year-specific conference page, not a series index or redirected login."""
+    parsed = urlparse(result.url)
+    if parsed.scheme != "https" or domain(result.url) in AGGREGATOR_DOMAINS:
+        return False
+    if re.search(r"(^accounts\.|(^|/)(?:login|signin|sign-in|proceedings)(?:/|$))", parsed.netloc + parsed.path, re.I):
+        return False
+    if "html" not in result.content_type.lower():
+        return False
+    soup = BeautifulSoup(result.text, "html.parser")
+    labels = [soup.title.get_text(" ", strip=True)] if soup.title else []
+    labels.extend(tag.get_text(" ", strip=True) for tag in soup.find_all(["h1","h2","h3"])[:8])
+    names = [conf["acronym"],conf["name"],*conf.get("aliases", [])]
+    # The year and the full conference name/acronym must be associated in the
+    # heading, title or official masthead, rather than somewhere in the footer.
+    header = " ".join(labels)
+    masthead = " ".join(soup.get_text(" ",strip=True).split())[:1200]
+    for text in [*labels,header,masthead]:
+        for name in names:
+            pattern=rf"(?<![A-Za-z0-9]){re.escape(name)}\s*[-: ]*\s*{year}\b|\b{year}\s*[-: ]*\s*{re.escape(name)}(?![A-Za-z0-9])"
+            if re.search(pattern,text,re.I):
+                # A different explicit edition in the title is a strong veto.
+                for other in re.finditer(rf"(?<![A-Za-z0-9]){re.escape(conf['acronym'])}\s*[-: ]*\s*(20\d{{2}})\b",header,re.I):
+                    if int(other.group(1)) != year:
+                        return False
+                return True
+    return False
+
+
+def strict_official_dates(result: FetchResult, conf: dict[str, Any], year: int,
+                          existing: dict[str, Any] | None = None) -> Candidate:
+    """Extract only labelled, unambiguous paper dates on the verified edition."""
+    candidate = Candidate("official", result.url, official_url=result.url)
+    soup = BeautifulSoup(result.text,"html.parser")
+    # A crossed-out old deadline should not override a replacement. Keep other
+    # past events in the curated archive rather than guessing from struck dates.
+    for tag in soup.find_all(["script","style","noscript","svg","nav","footer","del","s","strike"]):
+        tag.decompose()
+    existing = existing or {}
+    patterns = {
+        "abstract": r"(?:short\s+)?abstracts?\s+(?:submission|registration|deadline|due)|(?:paper\s+)?registration\s+deadline",
+        "submission": r"(?:full\s+)?(?:paper[s]?\s+)?submission\s+(?:deadline|date|due)|(?:full\s+)?paper[s]?\s+(?:submission|due)|^submission\s*:",
+        "notification": r"(?:author[s]?\s+|paper[s]?\s+|acceptance\s+)?notification(?:\s+(?:of|to)\s+(?:acceptance|authors))?|\bdecision\s+notification",
+        "cameraReady": r"camera[- ]ready|final\s+(?:papers?|versions?|manuscripts?)\s+(?:deadline|due|submission)|final\s+version\s*:",
+        "conference": r"^(?:main\s+)?(?:conference|symposium)(?:\s+dates?)?\s*(?::|[-–—]|\d|[A-Z][a-z]{2})|\b(?:conference|symposium)\s+dates?\b",
+    }
+    order = ("abstract","submission","notification","cameraReady","conference")
+    date_blocks = []
+    for tag in soup.find_all(["li","tr","p","h2","h3","h4","dt","dd","div"]):
+        # Do not read container divs combining unrelated rows.
+        if tag.name == "div" and tag.find(["div","p","li","tr","h2","h3","h4"]):
+            continue
+        if tag.name in ("p","li") and tag.find_parent("tr"):
+            continue
+        text=" ".join(tag.get_text(" ",strip=True).split())
+        if 3<=len(text)<=250 and text not in date_blocks:
+            date_blocks.append(text)
+    found: dict[str,set[str]]={}
+    conf_month = int(existing["conferenceStart"][5:7]) if existing.get("conferenceStart") else None
+    if conf_month is None:
+        # A yearless deadline is interpretable if this edition explicitly gives
+        # a single main-conference month. Otherwise leave the deadline blank.
+        months=set()
+        for line in date_blocks:
+            if re.search(r"\b(?:workshop|tutorial|poster|registration)\b",line,re.I):
+                continue
+            if re.search(patterns["conference"],line,re.I):
+                ds=extract_dates(line,year,{year})
+                if len(ds)==2 and ds[0]<=ds[1]:
+                    months.add(ds[0].month)
+        if len(months)==1:
+            conf_month=next(iter(months))
+    locations=set()
+    for line in date_blocks:
+        loc_match=re.match(r"^(?:conference\s+)?(?:location|venue)\s*:\s*(.+)$",line,re.I)
+        if loc_match and not re.search(r"\b(?:travel|registration|tbd|tba|to be announced|hotel information)\b",loc_match.group(1),re.I):
+            loc=clean_location(loc_match.group(1))
+            if loc and len(loc.split())>=2 and not contains_date_signal(loc):
+                locations.add(loc)
+
+        lower=line.lower()
+        if re.search(r"\b(?:TBD|TBA|to be (?:announced|determined|decided)|posters?|workshops?|tutorials?|demos?|videos?|special issue|travel|financial aid|early bird|early registration|late registration|student awards?|doctoral|rebuttal)\b",line,re.I):
+            continue
+        if conf.get("track") == "A" and re.search(r"\btrack\s+[BC]\b",line,re.I):
+            continue
+        matches=[name for name in order if re.search(patterns[name],line,re.I)]
+        if "abstract" in matches:
+            # A generic registration label is meaningful only on SoCG (paper registration).
+            if "abstract" not in lower and "paper registration" not in lower and conf["acronym"]!="SoCG":
+                continue
+            matches=[x for x in matches if x!="submission"]
+        if "cameraReady" in matches:
+            matches=[x for x in matches if x!="submission"]
+        # Date-first bullet formats are fine; paragraphs covering several events are not.
+        if len(matches)!=1:
+            # Typical "Conference: July 21-23, 2027" or date then ": Symposium".
+            if not matches and re.search(r"[:–—]\s*(?:symposium|conference)\s*$",line,re.I):
+                matches=["conference"]
+            elif not matches:
+                continue
+            else:
+                continue
+        field=matches[0]
+        if field == "submission" and re.search(r"\b(?:abstract|registration|deadline for final)\b",line,re.I):
+            continue
+        explicit=bool(re.search(r"\b20\d{2}\b",line))
+        if field=="conference":
+            ds=extract_dates(line,year,{year})
+            # A date-first range belongs to the main event only if explicitly labelled.
+            if len(ds)==2 and ds[0]<=ds[1]:
+                found.setdefault("conferenceStart",set()).add(iso(ds[0]))
+                found.setdefault("conferenceEnd",set()).add(iso(ds[1]))
+            elif len(ds)==1 and re.search(r"\bconference\s+(?:start|begins)\b",line,re.I):
+                found.setdefault("conferenceStart",set()).add(iso(ds[0]))
+            continue
+        if explicit:
+            ds=extract_dates(line,year,{year-1,year})
+        else:
+            if conf_month is None:
+                continue
+            provisional=extract_dates(line,year,{year})
+            # Infer the previous year only for months after the known meeting.
+            ds=[d.replace(year=year-1) if d.month>conf_month else d for d in provisional]
+        if len(ds)>1 and re.search(r"\b(?:extended|new deadline)\b",line,re.I):
+            ds=[max(ds)]
+        if len(ds)==1:
+            found.setdefault(field,set()).add(iso(ds[0]))
+    if len(locations)==1:
+        candidate.location=next(iter(locations))
+        candidate.confidence["location"]=0.95
+    for key,values in found.items():
+        if len(values)==1:
+            candidate.values[key]=next(iter(values))
+            candidate.confidence[key]=0.95
+    return candidate
+
+
+def trusted_official_candidate(client: HttpClient, conference: dict[str, Any],
+                               conf: dict[str, Any], year: int) -> Candidate | None:
+    """Official pages first; series-linked sites and WikiCFP are discovery only."""
+    existing = next((e for e in conference["editions"] if e["year"]==year), {})
+    configured=conf.get("editionUrls",{}).get(str(year),[])
+    templates=conf.get("editionUrlTemplates",[])
+    curated=set(configured)
+    predicted=[t.format(year=year,yy=f"{year%100:02}") for t in templates]
+    queue=list(dict.fromkeys(configured+predicted))
+    series_url=conf["seriesHomepage"]
+    series_linked=set()
+    def host_ok(url):
+        host=domain(url)
+        return (
+            host not in AGGREGATOR_DOMAINS
+            and host not in {"accounts.google.com","github.com","google.com"}
+            and urlparse(url).scheme=="https"
+            and any(host==d or host.endswith("."+d) for d in conf.get("officialDomains",[]))
+        )
+    def exact_edition_link(url,label):
+        signal=f"{url} {label}"
+        return (
+            re.search(rf"{year}|(?<!\d){year%100:02}(?!\d)",signal)
+            and (any(acronym_present(label,n) for n in [conf["acronym"],*conf.get("aliases",[])]) or conf["acronym"].lower() in signal.lower() or (conf["acronym"]=="ICALP" and label.strip()==str(year)))
+            and not re.search(r"proceedings|accepted.papers|registration|workshop|track[-_/ ]b\b",url,re.I)
+        )
+    found: dict[str,dict[str,str]]={}
+    seen=set()
+    def drain(limit):
+        while queue and len(seen)<limit:
+            url=queue.pop(0)
+            if url in seen: continue
+            seen.add(url)
+            if not (url in curated or url in predicted or url in series_linked or host_ok(url)):
+                continue
+            result=client.get(url)
+            if not result: continue
+            # Reject redirections to other years, domains or identity-unrelated content.
+            if domain(result.url)!=domain(url) and not host_ok(result.url):
+                continue
+            # A guessed URL can redirect to a yearless series/archive page.
+            # Only explicit curated or series-vouched exact URLs may lack the
+            # edition year in the final URL.
+            if url not in curated and url not in series_linked:
+                final_path=urlparse(result.url).netloc+urlparse(result.url).path
+                if not re.search(rf"{year}|(?<!\d){year%100:02}(?!\d)",final_path):
+                    continue
+            if not edition_identity(result,conf,year):
+                continue
+            if conf.get("track")=="A":
+                path_title=result.url+" "+(BeautifulSoup(result.text,"html.parser").title.get_text(" ",strip=True) if BeautifulSoup(result.text,"html.parser").title else "")
+                if not re.search(r"track[-_/ ]*a\b",path_title,re.I):
+                    # Navigate to the Track A page, never read other tracks' deadlines.
+                    soup=BeautifulSoup(result.text,"html.parser")
+                    for child,label in external_links(soup,result.url):
+                        if domain(child)==domain(result.url) and re.search(r"track[-_/ ]*a\b",child+" "+label,re.I):
+                            series_linked.add(child); queue.append(child)
+                    continue
+            cand=strict_official_dates(result,conf,year,existing)
+            for key,value in cand.values.items():
+                found.setdefault(key,{})[result.url]=value
+            if cand.location:
+                found.setdefault("location",{})[result.url]=cand.location
+            soup=BeautifulSoup(result.text,"html.parser")
+            # Follow only clearly labelled CFP/dates links in the same edition/site.
+            for child,label in external_links(soup,result.url):
+                if domain(child)==domain(result.url) and re.search(r"\b(?:call for papers|important dates|cfp|submissions)\b",label,re.I) and not re.search(r"workshop|poster|track[-_/ ]b\b|registration",child,re.I):
+                    if len(queue)<8:
+                        series_linked.add(child);queue.append(child)
+    drain(5)
+    if not found:
+        series=client.get(series_url)
+        if series and domain(series.url)==domain(series_url):
+            links=external_links(BeautifulSoup(series.text,"html.parser"),series.url)
+            for url,label in links:
+                if exact_edition_link(url,label):
+                    series_linked.add(url);queue.append(url)
+            drain(8)
+    if not found:
+        # WikiCFP and search can locate an official URL; never publish dates
+        # parsed from their listings, nor follow an unrelated conference acronym.
+        wiki_url=search_wikicfp(client,{"searchUrls":["https://www.wikicfp.com/cfp/servlet/tool.search?q={query}&year=t"]},conf,year)
+        if wiki_url:
+            wiki=client.get(wiki_url)
+            if wiki:
+                for url,label in external_links(BeautifulSoup(wiki.text,"html.parser"),wiki.url):
+                    if host_ok(url) and exact_edition_link(url,label):
+                        queue.append(url)
+        if not queue:
+            for url,label in duckduckgo_search(client,conf,year):
+                if host_ok(url) and exact_edition_link(url,label):
+                    queue.append(url)
+        drain(10)
+    if not found:return None
+    candidate=Candidate("official",next(iter(next(iter(found.values())).keys())))
+    candidate.official_url=candidate.source_url
+    candidate.field_sources={}
+    for key,evidence in found.items():
+        if len(set(evidence.values()))==1:
+            if key=="location":
+                candidate.location=next(iter(evidence.values()))
+            else:
+                candidate.values[key]=next(iter(evidence.values()))
+            candidate.confidence[key]=0.95
+            candidate.field_sources[key]=next(iter(evidence))
+    return candidate if candidate.values or candidate.location else None
+
+
+def chronological(values: dict[str, Any], year: int) -> bool:
+    """Do not publish inconsistent event sequences, invalid or cross-year dates."""
+    ordered=[]
+    for key in DATE_FIELDS:
+        value=values.get(key)
+        if not value: continue
+        if not plausible(key,value,year): return False
+        ordered.append(value)
+    return ordered==sorted(ordered)
+
+
+def apply_verified_candidate(conference: dict[str, Any], year: int, candidate: Candidate,
+                             changes: list[dict], conflicts: list[dict]) -> bool:
+    if not candidate.source_type.startswith("official") or not candidate.official_url:
+        return False
+    old=next((e for e in conference["editions"] if e["year"]==year),None)
+    protected=set(old.get("protectedFields",[])) if old else set()
+    if old:
+        for k in protected:
+            if k in candidate.values and candidate.values[k]!=old.get(k):
+                conflicts.append({"conference":conference["acronym"],"year":year,"field":k,"kept":old.get(k),"found":candidate.values[k],"reason":"Main event versus umbrella schedule; review official source","source":candidate.source_url})
+    updates={k:v for k,v in candidate.values.items() if k not in protected and plausible(k,v,year)}
+    location=candidate.location if candidate.location and (not old or old.get("location") in (None,"\ubbf8\uc815","TBD")) else None
+    if not updates and not location:return False
+    proposed={**(old or {}),**updates}
+    if not chronological(proposed,year):
+        conflicts.append({"conference":conference["acronym"],"year":year,"reason":"Inconsistent chronology; existing values kept","source":candidate.source_url})
+        return False
+    if old is None:
+        old={"year":year,"location":"\ubbf8\uc815","source":candidate.source_url}
+        conference.setdefault("editions",[]).append(old)
+    changed=False
+    sources=old.setdefault("fieldSources",{})
+    for k,v in updates.items():
+        if old.get(k)==v:continue
+        source=getattr(candidate,"field_sources",{}).get(k,candidate.source_url)
+        changes.append({"conference":conference["acronym"],"year":year,"field":k,"old":old.get(k),"new":v,"source":source})
+        old[k]=v;sources[k]=source;changed=True
+    if location and old.get("location")!=location:
+        source=getattr(candidate,"field_sources",{}).get("location",candidate.official_url)
+        old["location"]=location;sources["location"]=source;changed=True
+        changes.append({"conference":conference["acronym"],"year":year,"field":"location","new":location,"source":source})
+    if changed:
+        old["source"]=candidate.official_url
+        old["sourceType"]="official"
+        old["officialSource"]=candidate.official_url
+        old.pop("estimated",None)
+        conference["editions"].sort(key=lambda e:e["year"])
+    return changed
+
+
 def run(args: argparse.Namespace) -> int:
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     original = json.loads(DATA_PATH.read_text(encoding="utf-8"))
@@ -1059,32 +1357,30 @@ def run(args: argparse.Namespace) -> int:
     failures: list[dict[str, Any]] = []
 
     for conf in config["conferences"]:
+        if args.conference and conf["acronym"] not in args.conference:
+            continue
         conference = conference_map.get(conf["acronym"])
         if not conference:
             failures.append({"conference": conf["acronym"], "error": "Missing from data.json"})
             continue
         for year in target_years(conf, conference, int(config.get("horizonYears", 3))):
+            if args.year and year not in args.year:
+                continue
+            existing = next((e for e in conference["editions"] if e["year"] == year), {})
+            if year < date.today().year or (existing.get("conferenceEnd") and existing["conferenceEnd"] < date.today().isoformat()):
+                continue
             logging.info("Checking %s %s", conf["acronym"], year)
             try:
                 if conf["acronym"] == "ESA":
                     candidate = esa_official_candidate(client, conf, year)
                 else:
-                    event_url = search_wikicfp(client, config["wikicfp"], conf, year)
-                    wiki = parse_wikicfp_event(client, event_url, conf, year) if event_url else None
-                    if conf["acronym"] == "ICALP":
-                        candidate = icalp_track_a_candidate(client, conference, conf, year, wiki)
-                    else:
-                        official_result = discover_official_page(
-                            client, conference, conf, year, wiki.official_url if wiki else None
-                        )
-                        official = parse_official_page(official_result, conf, year) if official_result else None
-                        candidate = merge_candidates(wiki, official)
+                    candidate = trusted_official_candidate(client, conference, conf, year)
                 if candidate:
-                    apply_candidate(conference, year, candidate, changes, conflicts)
+                    apply_verified_candidate(conference, year, candidate, changes, conflicts)
                 else:
                     failures.append({
                         "conference": conf["acronym"], "year": year,
-                        "error": "No validated WikiCFP or official page found; existing data kept",
+                        "error": "No verified official dates found; existing data kept",
                     })
             except Exception as exc:  # keep the daily job resilient per conference
                 logging.exception("Failed while checking %s %s", conf["acronym"], year)
@@ -1098,7 +1394,8 @@ def run(args: argparse.Namespace) -> int:
     meaningful_change = before_compare != after_compare
     if meaningful_change:
         data["updated"] = date.today().isoformat()
-        write_dataset(data)
+        if not args.dry_run:
+            write_dataset(data)
 
     report = {
         "checkedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -1112,7 +1409,8 @@ def run(args: argparse.Namespace) -> int:
             "reason": client.wikicfp_disable_reason,
         },
     }
-    REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if not args.dry_run:
+        REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.strict and failures:
         return 2
@@ -1123,6 +1421,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--strict", action="store_true", help="Return a non-zero status when any lookup fails")
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--conference", action="append", help="Limit to one or more acronyms")
+    parser.add_argument("--year", type=int, action="append", help="Limit to specified years")
+    parser.add_argument("--dry-run", action="store_true", help="Report changes without writing data or report files")
     args = parser.parse_args()
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,

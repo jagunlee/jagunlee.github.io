@@ -1,51 +1,36 @@
 {
   "updated": "2026-12-30",
-  "sourceNote": "WikiCFP를 우선 확인하고, 검색되지 않는 학회는 공식 홈페이지를 탐색해 자동 갱신합니다. 확인되지 않은 값은 기존 데이터 또는 추정값으로 유지됩니다.",
+  "sourceNote": "공식 학회 CFP에서 확인된 날짜만 표시합니다. 미발표 또는 확인 불가 항목은 비워 둡니다.",
   "conferences": [
     {
       "acronym": "CCCG",
       "name": "Canadian Conference on Computational Geometry",
-      "homepage": "https://sites.google.com/view/cccg-2026/home",
+      "homepage": "https://cccg.ca/",
       "editions": [
         {
           "year": 2026,
           "submission": "2026-05-12",
-          "notification": "2026-06-06",
-          "cameraReady": "2026-08-12",
+          "notification": "2026-06-12",
+          "cameraReady": "2026-07-06",
           "conferenceStart": "2026-08-12",
           "conferenceEnd": "2026-08-14",
+          "location": "Lakehead University, Orillia, Ontario, Canada",
           "source": "https://sites.google.com/view/cccg-2026/important-dates",
-          "location": "& Travel",
-          "sourceType": "official+wikicfp",
+          "sourceType": "official",
           "officialSource": "https://sites.google.com/view/cccg-2026/important-dates",
-          "wikicfpSource": "http://wikicfp.com/cfp/servlet/event.showcfp?eventid=192235%C2%A9ownerid=35838"
+          "fieldSources": {
+            "submission": "https://sites.google.com/view/cccg-2026/important-dates",
+            "notification": "https://sites.google.com/view/cccg-2026/important-dates",
+            "cameraReady": "https://sites.google.com/view/cccg-2026/important-dates",
+            "conferenceStart": "https://sites.google.com/view/cccg-2026/important-dates",
+            "conferenceEnd": "https://sites.google.com/view/cccg-2026/important-dates",
+            "location": "https://sites.google.com/view/cccg-2026/important-dates"
+          }
         },
         {
           "year": 2027,
-          "submission": "2027-05-12",
-          "notification": "2026-06-06",
-          "cameraReady": "2026-08-12",
-          "conferenceStart": "2027-08-12",
-          "conferenceEnd": "2027-08-12",
-          "estimated": [
-            "conferenceStart",
-            "submission"
-          ],
-          "source": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2027/important-dates&followup=https://sites.google.com/view/cccg-2027/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-703781773:1798527460740046",
-          "location": "& Travel",
-          "sourceType": "official",
-          "officialSource": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2027/important-dates&followup=https://sites.google.com/view/cccg-2027/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-703781773:1798527460740046"
-        },
-        {
-          "year": 2028,
-          "location": "& Travel",
-          "notification": "2028-08-12",
-          "cameraReady": "2028-08-12",
-          "conferenceStart": "2028-08-12",
-          "conferenceEnd": "2028-08-12",
-          "source": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2028/important-dates&followup=https://sites.google.com/view/cccg-2028/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1057560111:1798527461004114",
-          "sourceType": "official",
-          "officialSource": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/view/cccg-2028/important-dates&followup=https://sites.google.com/view/cccg-2028/important-dates&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1057560111:1798527461004114"
+          "location": "미정",
+          "source": "https://cccg.ca/"
         }
       ]
     },
@@ -56,20 +41,8 @@
       "editions": [
         {
           "year": 2027,
-          "submission": "2027-02-21",
-          "notification": "2027-04-21",
-          "conferenceStart": "2027-08-09",
-          "conferenceEnd": "2027-08-13",
-          "estimated": [
-            "conferenceEnd",
-            "conferenceStart",
-            "notification",
-            "submission"
-          ],
-          "source": "https://www.wads.org/",
           "location": "미정",
-          "sourceType": "official",
-          "officialSource": "https://www.wads.org/"
+          "source": "https://www.wads.org/"
         }
       ]
     },
@@ -81,45 +54,82 @@
         {
           "year": 2026,
           "abstract": "2026-02-16",
-          "submission": "2026-02-16",
+          "submission": "2026-02-20",
           "notification": "2026-04-10",
           "cameraReady": "2026-04-17",
           "conferenceStart": "2026-06-17",
           "conferenceEnd": "2026-06-19",
+          "location": "Copenhagen, Denmark",
           "source": "https://swat2026.compute.dtu.dk/",
-          "location": "IDA Conference (Ingeniørernes Hus), Copenhagen, Denmark",
           "sourceType": "official",
-          "officialSource": "https://swat2026.compute.dtu.dk/"
+          "officialSource": "https://swat2026.compute.dtu.dk/",
+          "fieldSources": {
+            "abstract": "https://swat2026.compute.dtu.dk/",
+            "submission": "https://swat2026.compute.dtu.dk/",
+            "notification": "https://swat2026.compute.dtu.dk/",
+            "cameraReady": "https://swat2026.compute.dtu.dk/",
+            "conferenceStart": "https://swat2026.compute.dtu.dk/",
+            "conferenceEnd": "https://swat2026.compute.dtu.dk/",
+            "location": "https://swat2026.compute.dtu.dk/"
+          }
+        },
+        {
+          "year": 2028,
+          "location": "미정",
+          "source": "https://swat-symposium.org/"
         }
       ]
     },
     {
       "acronym": "STACS",
       "name": "Symposium on Theoretical Aspects of Computer Science",
-      "homepage": "https://stacs-conf.org/",
+      "homepage": "https://events.gwdg.de/event/1460/",
       "editions": [
         {
           "year": 2026,
           "submission": "2025-09-25",
           "notification": "2025-12-12",
-          "conferenceStart": "2026-03-09",
+          "conferenceStart": "2026-03-10",
           "conferenceEnd": "2026-03-13",
-          "source": "https://stacs2026.imag.fr/schedule/",
           "location": "Grenoble, France",
+          "source": "https://stacs2026.imag.fr/",
           "sourceType": "official",
-          "officialSource": "https://stacs2026.imag.fr/schedule/"
+          "officialSource": "https://stacs2026.imag.fr/",
+          "fieldSources": {
+            "submission": "https://stacs2026.imag.fr/",
+            "notification": "https://stacs2026.imag.fr/",
+            "conferenceStart": "https://stacs2026.imag.fr/",
+            "conferenceEnd": "https://stacs2026.imag.fr/",
+            "location": "https://stacs2026.imag.fr/"
+          },
+          "protectedFields": [
+            "conferenceStart",
+            "conferenceEnd"
+          ]
         },
         {
           "year": 2027,
           "submission": "2026-10-11",
           "notification": "2026-12-22",
+          "cameraReady": "2027-01-10",
           "conferenceStart": "2027-03-08",
           "conferenceEnd": "2027-03-12",
+          "location": "Göttingen, Germany",
           "source": "https://events.gwdg.de/event/1460/",
-          "location": "Alte Mensa, Göttingen, Germany",
           "sourceType": "official",
           "officialSource": "https://events.gwdg.de/event/1460/",
-          "cameraReady": "2027-01-10"
+          "fieldSources": {
+            "submission": "https://events.gwdg.de/event/1460/",
+            "notification": "https://events.gwdg.de/event/1460/",
+            "cameraReady": "https://events.gwdg.de/event/1460/",
+            "conferenceStart": "https://events.gwdg.de/event/1460/",
+            "conferenceEnd": "https://events.gwdg.de/event/1460/",
+            "location": "https://events.gwdg.de/event/1460/"
+          },
+          "protectedFields": [
+            "conferenceStart",
+            "conferenceEnd"
+          ]
         }
       ]
     },
@@ -133,23 +143,41 @@
           "submission": "2025-07-14",
           "conferenceStart": "2026-01-11",
           "conferenceEnd": "2026-01-14",
-          "source": "https://www.siam.org/conferences-events/siam-conferences/soda26/",
-          "location": "Hyatt Regency Vancouver, Vancouver, Canada"
+          "location": "Vancouver, Canada",
+          "source": "https://www.siam.org/conferences-events/past-event-archive/soda26/",
+          "sourceType": "official",
+          "officialSource": "https://www.siam.org/conferences-events/past-event-archive/soda26/",
+          "fieldSources": {
+            "submission": "https://www.siam.org/conferences-events/past-event-archive/soda26/",
+            "conferenceStart": "https://www.siam.org/conferences-events/past-event-archive/soda26/",
+            "conferenceEnd": "https://www.siam.org/conferences-events/past-event-archive/soda26/",
+            "location": "https://www.siam.org/conferences-events/past-event-archive/soda26/"
+          }
         },
         {
           "year": 2027,
           "submission": "2026-07-09",
+          "cameraReady": "2026-10-16",
           "conferenceStart": "2027-01-24",
           "conferenceEnd": "2027-01-27",
+          "location": "Philadelphia, Pennsylvania, USA",
           "source": "https://www.siam.org/conferences-events/siam-conferences/soda27/",
-          "location": "Sheraton Philadelphia Downtown, Philadelphia, Pennsylvania, U.S."
+          "sourceType": "official",
+          "officialSource": "https://www.siam.org/conferences-events/siam-conferences/soda27/",
+          "fieldSources": {
+            "submission": "https://www.siam.org/conferences-events/siam-conferences/soda27/",
+            "cameraReady": "https://sites.google.com/view/soda2027cameraready/home",
+            "conferenceStart": "https://www.siam.org/conferences-events/siam-conferences/soda27/",
+            "conferenceEnd": "https://www.siam.org/conferences-events/siam-conferences/soda27/",
+            "location": "https://www.siam.org/conferences-events/siam-conferences/soda27/"
+          }
         }
       ]
     },
     {
       "acronym": "SoCG",
       "name": "International Symposium on Computational Geometry",
-      "homepage": "https://www.computational-geometry.org/",
+      "homepage": "https://cgweek27.computational-geometry.org/contribute/",
       "editions": [
         {
           "year": 2026,
@@ -159,83 +187,111 @@
           "cameraReady": "2026-03-24",
           "conferenceStart": "2026-06-02",
           "conferenceEnd": "2026-06-05",
-          "source": "https://www.computational-geometry.org/cg-week/socg/",
-          "location": "Rutgers Academic Building – East Wing, New Brunswick, New Jersey, U.S.",
+          "location": "Rutgers University, New Brunswick, New Jersey, USA",
+          "source": "https://cgweek26.computational-geometry.org/contribute/",
           "sourceType": "official",
-          "officialSource": "https://www.computational-geometry.org/cg-week/socg/"
+          "officialSource": "https://cgweek26.computational-geometry.org/contribute/",
+          "fieldSources": {
+            "abstract": "https://cgweek26.computational-geometry.org/contribute/",
+            "submission": "https://cgweek26.computational-geometry.org/contribute/",
+            "notification": "https://cgweek26.computational-geometry.org/contribute/",
+            "cameraReady": "https://cgweek26.computational-geometry.org/contribute/",
+            "conferenceStart": "https://cgweek26.computational-geometry.org/contribute/",
+            "conferenceEnd": "https://cgweek26.computational-geometry.org/contribute/",
+            "location": "https://cgweek26.computational-geometry.org/contribute/"
+          }
         },
         {
           "year": 2027,
-          "abstract": "2026-11-24",
-          "submission": "2026-12-01",
-          "notification": "2027-02-04",
-          "cameraReady": "2027-03-23",
-          "conferenceStart": "2027-06-02",
-          "conferenceEnd": "2027-06-05",
-          "estimated": [
-            "abstract",
-            "cameraReady",
-            "notification",
-            "submission"
-          ],
-          "source": "https://www.computational-geometry.org/cg-week/socg/",
-          "location": "미정",
+          "abstract": "2026-11-25",
+          "submission": "2026-12-02",
+          "notification": "2027-02-05",
+          "cameraReady": "2027-03-29",
+          "conferenceStart": "2027-06-21",
+          "conferenceEnd": "2027-06-25",
+          "location": "Indian Institute of Science, Bengaluru, India",
+          "source": "https://cgweek27.computational-geometry.org/contribute/",
           "sourceType": "official",
-          "officialSource": "https://www.computational-geometry.org/cg-week/socg/"
+          "officialSource": "https://cgweek27.computational-geometry.org/contribute/",
+          "fieldSources": {
+            "abstract": "https://cgweek27.computational-geometry.org/contribute/",
+            "submission": "https://cgweek27.computational-geometry.org/contribute/",
+            "notification": "https://cgweek27.computational-geometry.org/contribute/",
+            "cameraReady": "https://cgweek27.computational-geometry.org/contribute/",
+            "conferenceStart": "https://cgweek27.computational-geometry.org/contribute/",
+            "conferenceEnd": "https://cgweek27.computational-geometry.org/contribute/",
+            "location": "https://cgweek27.computational-geometry.org/contribute/"
+          }
         }
       ]
     },
     {
       "acronym": "LATIN",
       "name": "Latin American Theoretical Informatics Symposium",
-      "homepage": "https://latin2026.ufsc.br/",
+      "homepage": "https://latintcs.org/",
       "editions": [
         {
           "year": 2026,
-          "abstract": "2025-10-20",
-          "submission": "2026-01-09",
-          "notification": "2026-02-16",
-          "cameraReady": "2025-11-18",
+          "abstract": "2025-10-13",
+          "submission": "2025-10-20",
+          "notification": "2026-01-09",
+          "cameraReady": "2026-02-16",
           "conferenceStart": "2026-04-13",
           "conferenceEnd": "2026-04-17",
+          "location": "Florianopolis, Brazil",
           "source": "https://latin2026.ufsc.br/",
-          "location": "Auditório do CCB, UFSC, Florianópolis, Brazil",
           "sourceType": "official",
-          "officialSource": "https://latin2026.ufsc.br/"
+          "officialSource": "https://latin2026.ufsc.br/",
+          "fieldSources": {
+            "abstract": "https://latin2026.ufsc.br/",
+            "submission": "https://latin2026.ufsc.br/",
+            "notification": "https://latin2026.ufsc.br/",
+            "cameraReady": "https://latin2026.ufsc.br/",
+            "conferenceStart": "https://latin2026.ufsc.br/",
+            "conferenceEnd": "https://latin2026.ufsc.br/",
+            "location": "https://latin2026.ufsc.br/"
+          }
+        },
+        {
+          "year": 2028,
+          "location": "미정",
+          "source": "https://latintcs.org/"
         }
       ]
     },
     {
       "acronym": "ISAAC",
       "name": "International Symposium on Algorithms and Computation",
-      "homepage": "https://www.algo-door.com/isaac2026/",
+      "homepage": "https://www.kurims.kyoto-u.ac.jp/isaac/ISAAC.html",
       "editions": [
         {
           "year": 2026,
           "submission": "2026-06-29",
-          "conferenceStart": "2026-12-06",
-          "conferenceEnd": "2026-12-09",
-          "source": "https://www.algo-door.com/isaac2026/registration.html",
-          "location": "Jinxi Hotel, Hangzhou, China",
           "notification": "2026-09-07",
           "cameraReady": "2026-09-25",
+          "conferenceStart": "2026-12-07",
+          "conferenceEnd": "2026-12-09",
+          "location": "Hangzhou, China",
+          "source": "https://www.algo-door.com/isaac2026/",
           "sourceType": "official",
-          "officialSource": "https://www.algo-door.com/isaac2026/registration.html"
+          "officialSource": "https://www.algo-door.com/isaac2026/",
+          "fieldSources": {
+            "submission": "https://www.algo-door.com/isaac2026/",
+            "notification": "https://www.algo-door.com/isaac2026/",
+            "cameraReady": "https://www.algo-door.com/isaac2026/",
+            "conferenceStart": "https://www.algo-door.com/isaac2026/",
+            "conferenceEnd": "https://www.algo-door.com/isaac2026/",
+            "location": "https://www.algo-door.com/isaac2026/"
+          },
+          "protectedFields": [
+            "conferenceStart",
+            "conferenceEnd"
+          ]
         },
         {
           "year": 2027,
-          "submission": "2027-06-26",
-          "conferenceStart": "2027-12-06",
-          "conferenceEnd": "2027-12-09",
-          "estimated": [
-            "conferenceEnd",
-            "conferenceStart",
-            "submission"
-          ],
-          "source": "https://www.algo-door.com/isaac2027/",
           "location": "미정",
-          "sourceType": "official",
-          "officialSource": "https://www.algo-door.com/isaac2027/"
+          "source": "https://www.kurims.kyoto-u.ac.jp/isaac/ISAAC.html"
         }
       ]
     },
@@ -247,52 +303,58 @@
         {
           "year": 2026,
           "abstract": "2026-07-04",
-          "submission": "2026-07-04",
-          "notification": "2026-07-04",
+          "submission": "2026-07-11",
+          "notification": "2026-09-15",
           "conferenceStart": "2026-12-16",
           "conferenceEnd": "2026-12-18",
+          "location": "IIT Delhi, New Delhi, India",
           "source": "https://www.fsttcs.org.in/2026/",
-          "location": "IIT Delhi",
           "sourceType": "official",
-          "officialSource": "https://www.fsttcs.org.in/2026/"
+          "officialSource": "https://www.fsttcs.org.in/2026/",
+          "fieldSources": {
+            "abstract": "https://www.fsttcs.org.in/2026/",
+            "submission": "https://www.fsttcs.org.in/2026/",
+            "notification": "https://www.fsttcs.org.in/2026/",
+            "conferenceStart": "https://www.fsttcs.org.in/2026/",
+            "conferenceEnd": "https://www.fsttcs.org.in/2026/",
+            "location": "https://www.fsttcs.org.in/2026/"
+          },
+          "protectedFields": [
+            "conferenceStart",
+            "conferenceEnd"
+          ]
         },
         {
           "year": 2027,
-          "abstract": "2027-07-04",
-          "submission": "2027-07-11",
-          "notification": "2027-09-15",
-          "conferenceStart": "2027-12-16",
-          "conferenceEnd": "2027-12-18",
-          "estimated": [
-            "abstract",
-            "conferenceEnd",
-            "conferenceStart",
-            "notification",
-            "submission"
-          ],
-          "source": "https://www.fsttcs.org.in/index.php",
           "location": "미정",
-          "sourceType": "official",
-          "officialSource": "https://www.fsttcs.org.in/index.php"
+          "source": "https://www.fsttcs.org.in/"
         }
       ]
     },
     {
       "acronym": "WALCOM",
       "name": "International Conference and Workshops on Algorithms and Computation",
-      "homepage": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027",
+      "homepage": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers",
       "editions": [
         {
           "year": 2026,
-          "submission": "2026-09-21",
-          "notification": "2026-11-09",
-          "cameraReady": "2026-11-28",
+          "submission": "2025-09-21",
+          "notification": "2025-11-07",
+          "cameraReady": "2025-11-24",
           "conferenceStart": "2026-03-04",
           "conferenceEnd": "2026-03-06",
-          "source": "http://www.walcom-conference.org/summary.php",
-          "location": "University of Perugia, Perugia, Italy",
+          "location": "Perugia, Italy",
+          "source": "https://mozart.diei.unipg.it/walcom2026/cfp.html",
           "sourceType": "official",
-          "officialSource": "http://www.walcom-conference.org/summary.php"
+          "officialSource": "https://mozart.diei.unipg.it/walcom2026/cfp.html",
+          "fieldSources": {
+            "submission": "https://mozart.diei.unipg.it/walcom2026/cfp.html",
+            "notification": "https://mozart.diei.unipg.it/walcom2026/cfp.html",
+            "cameraReady": "https://mozart.diei.unipg.it/walcom2026/cfp.html",
+            "conferenceStart": "https://mozart.diei.unipg.it/walcom2026/cfp.html",
+            "conferenceEnd": "https://mozart.diei.unipg.it/walcom2026/cfp.html",
+            "location": "https://mozart.diei.unipg.it/walcom2026/cfp.html"
+          }
         },
         {
           "year": 2027,
@@ -301,10 +363,18 @@
           "cameraReady": "2026-11-28",
           "conferenceStart": "2027-03-24",
           "conferenceEnd": "2027-03-26",
-          "source": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers",
           "location": "Taipei, Taiwan",
+          "source": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers",
           "sourceType": "official",
-          "officialSource": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers"
+          "officialSource": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers",
+          "fieldSources": {
+            "submission": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers",
+            "notification": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers",
+            "cameraReady": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers",
+            "conferenceStart": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers",
+            "conferenceEnd": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers",
+            "location": "https://sites.google.com/gapps.ntnu.edu.tw/walcom2027/call-for-papers"
+          }
         }
       ]
     },
@@ -320,11 +390,24 @@
           "notification": "2026-03-25",
           "cameraReady": "2026-04-06",
           "conferenceStart": "2026-06-08",
-          "conferenceEnd": "2026-06-12",
-          "source": "https://iwoca2026.limos.fr/cfp.php",
-          "location": "Université Clermont Auvergne, Clermont-Ferrand, France",
+          "conferenceEnd": "2026-06-11",
+          "location": "Clermont-Ferrand, France",
+          "source": "https://iwoca2026.limos.fr/index.php",
           "sourceType": "official",
-          "officialSource": "https://iwoca2026.limos.fr/cfp.php"
+          "officialSource": "https://iwoca2026.limos.fr/index.php",
+          "fieldSources": {
+            "abstract": "https://iwoca2026.limos.fr/index.php",
+            "submission": "https://iwoca2026.limos.fr/index.php",
+            "notification": "https://iwoca2026.limos.fr/index.php",
+            "cameraReady": "https://iwoca2026.limos.fr/index.php",
+            "conferenceStart": "https://iwoca2026.limos.fr/index.php",
+            "conferenceEnd": "https://iwoca2026.limos.fr/index.php",
+            "location": "https://iwoca2026.limos.fr/index.php"
+          },
+          "protectedFields": [
+            "conferenceStart",
+            "conferenceEnd"
+          ]
         },
         {
           "year": 2027,
@@ -333,18 +416,31 @@
           "notification": "2027-04-12",
           "cameraReady": "2027-04-22",
           "conferenceStart": "2027-06-21",
-          "conferenceEnd": "2027-06-25",
-          "source": "https://kam.mff.cuni.cz/conferences/iwoca27/index.html",
-          "location": "Faculty of Mathematics and Physics, Charles University, Prague, Czechia",
+          "conferenceEnd": "2027-06-23",
+          "location": "Charles University, Prague, Czechia",
+          "source": "https://kam.mff.cuni.cz/conferences/iwoca27/",
           "sourceType": "official",
-          "officialSource": "https://kam.mff.cuni.cz/conferences/iwoca27/index.html"
+          "officialSource": "https://kam.mff.cuni.cz/conferences/iwoca27/",
+          "fieldSources": {
+            "abstract": "https://kam.mff.cuni.cz/conferences/iwoca27/",
+            "submission": "https://kam.mff.cuni.cz/conferences/iwoca27/",
+            "notification": "https://kam.mff.cuni.cz/conferences/iwoca27/",
+            "cameraReady": "https://kam.mff.cuni.cz/conferences/iwoca27/",
+            "conferenceStart": "https://kam.mff.cuni.cz/conferences/iwoca27/",
+            "conferenceEnd": "https://kam.mff.cuni.cz/conferences/iwoca27/",
+            "location": "https://kam.mff.cuni.cz/conferences/iwoca27/"
+          },
+          "protectedFields": [
+            "conferenceStart",
+            "conferenceEnd"
+          ]
         }
       ]
     },
     {
       "acronym": "FOCS",
       "name": "IEEE Symposium on Foundations of Computer Science",
-      "homepage": "https://ieee-focs.org/",
+      "homepage": "https://www.computer.org/communities/tcmf",
       "editions": [
         {
           "year": 2026,
@@ -352,34 +448,36 @@
           "notification": "2026-07-03",
           "conferenceStart": "2026-11-08",
           "conferenceEnd": "2026-11-11",
+          "location": "New York, USA",
           "source": "https://focs.computer.org/2026/call-for-papers-2/",
-          "location": "and Travel Info Travel Support Hotel and Travel Info",
           "sourceType": "official",
-          "officialSource": "https://focs.computer.org/2026/call-for-papers-2/"
+          "officialSource": "https://focs.computer.org/2026/call-for-papers-2/",
+          "fieldSources": {
+            "submission": "https://focs.computer.org/2026/call-for-papers-2/",
+            "notification": "https://focs.computer.org/2026/call-for-papers-2/",
+            "conferenceStart": "https://focs.computer.org/2026/call-for-papers-2/",
+            "conferenceEnd": "https://focs.computer.org/2026/call-for-papers-2/",
+            "location": "https://focs.computer.org/2026/call-for-papers-2/"
+          }
         },
         {
           "year": 2027,
-          "submission": "2027-04-01",
-          "notification": "2027-07-03",
-          "conferenceStart": "2027-11-07",
-          "conferenceEnd": "2027-11-10",
-          "estimated": [
-            "conferenceEnd",
-            "conferenceStart",
-            "notification",
-            "submission"
-          ],
-          "source": "https://www.computer.org/csdl/proceedings/focs/2027/2dXXInJ717i",
-          "location": "미정",
+          "conferenceStart": "2027-11-08",
+          "location": "California, USA",
+          "source": "https://www.computer.org/communities/tcmf",
           "sourceType": "official",
-          "officialSource": "https://www.computer.org/csdl/proceedings/focs/2027/2dXXInJ717i"
+          "officialSource": "https://www.computer.org/communities/tcmf",
+          "fieldSources": {
+            "conferenceStart": "https://www.computer.org/communities/tcmf",
+            "location": "https://www.computer.org/communities/tcmf"
+          }
         }
       ]
     },
     {
       "acronym": "STOC",
       "name": "ACM Symposium on Theory of Computing",
-      "homepage": "https://acm-stoc.org/",
+      "homepage": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
       "editions": [
         {
           "year": 2026,
@@ -388,34 +486,46 @@
           "cameraReady": "2026-03-31",
           "conferenceStart": "2026-06-22",
           "conferenceEnd": "2026-06-26",
+          "location": "Salt Lake City, Utah, USA",
           "source": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html",
-          "location": "Salt Lake City, Utah, U.S.",
           "sourceType": "official",
-          "officialSource": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html"
+          "officialSource": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html",
+          "fieldSources": {
+            "submission": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html",
+            "notification": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html",
+            "cameraReady": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html",
+            "conferenceStart": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html",
+            "conferenceEnd": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html",
+            "location": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html"
+          },
+          "protectedFields": [
+            "conferenceStart",
+            "conferenceEnd"
+          ]
         },
         {
           "year": 2027,
           "submission": "2026-11-02",
-          "notification": "2026-11-02",
-          "cameraReady": "2026-11-02",
-          "conferenceStart": "2027-06-22",
-          "conferenceEnd": "2027-06-22",
+          "notification": "2027-02-01",
+          "cameraReady": "2027-04-01",
+          "conferenceStart": "2027-06-06",
+          "conferenceEnd": "2027-06-10",
+          "location": "Atlanta, Georgia, USA",
           "source": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
-          "location": "미정",
           "sourceType": "official",
-          "officialSource": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html"
-        },
-        {
-          "year": 2028,
-          "location": "미정",
-          "notification": "2028-06-22",
-          "conferenceStart": "2028-06-22",
-          "conferenceEnd": "2028-06-22",
-          "source": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html",
-          "sourceType": "official",
-          "officialSource": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html",
-          "submission": "2028-06-22",
-          "cameraReady": "2028-06-22"
+          "officialSource": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
+          "fieldSources": {
+            "submission": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
+            "notification": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
+            "cameraReady": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
+            "conferenceStart": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
+            "conferenceEnd": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
+            "location": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html"
+          },
+          "protectedFields": [
+            "conferenceStart",
+            "conferenceEnd"
+          ]
         }
       ]
     },
@@ -431,41 +541,47 @@
           "cameraReady": "2026-04-14",
           "conferenceStart": "2026-06-22",
           "conferenceEnd": "2026-06-24",
+          "location": "Copenhagen, Denmark",
           "source": "https://sea2026.github.io/",
-          "location": "IDA Conference Center, Copenhagen, Denmark",
           "sourceType": "official",
-          "officialSource": "https://sea2026.github.io/"
+          "officialSource": "https://sea2026.github.io/",
+          "fieldSources": {
+            "submission": "https://sea2026.github.io/",
+            "notification": "https://sea2026.github.io/",
+            "cameraReady": "https://sea2026.github.io/",
+            "conferenceStart": "https://sea2026.github.io/",
+            "conferenceEnd": "https://sea2026.github.io/",
+            "location": "https://sea2026.github.io/"
+          }
         },
         {
           "year": 2027,
-          "submission": "2027-02-05",
+          "abstract": "2027-02-05",
+          "submission": "2027-02-12",
           "notification": "2027-04-14",
           "cameraReady": "2027-05-11",
-          "conferenceStart": "2027-06-22",
-          "conferenceEnd": "2027-06-24",
-          "source": "https://sea2027.iti.kit.edu/",
+          "conferenceStart": "2027-07-21",
+          "conferenceEnd": "2027-07-23",
           "location": "Karlsruhe Institute of Technology, Karlsruhe, Germany",
+          "source": "https://sea2027.iti.kit.edu/",
           "sourceType": "official",
           "officialSource": "https://sea2027.iti.kit.edu/",
-          "abstract": "2027-02-05"
-        },
-        {
-          "year": 2028,
-          "location": "미정",
-          "abstract": "2027-02-05",
-          "submission": "2027-02-05",
-          "notification": "2027-04-14",
-          "cameraReady": "2027-05-11",
-          "source": "https://sea2027.iti.kit.edu/",
-          "sourceType": "official",
-          "officialSource": "https://sea2027.iti.kit.edu/"
+          "fieldSources": {
+            "abstract": "https://sea2027.iti.kit.edu/",
+            "submission": "https://sea2027.iti.kit.edu/",
+            "notification": "https://sea2027.iti.kit.edu/",
+            "cameraReady": "https://sea2027.iti.kit.edu/",
+            "conferenceStart": "https://sea2027.iti.kit.edu/",
+            "conferenceEnd": "https://sea2027.iti.kit.edu/",
+            "location": "https://sea2027.iti.kit.edu/"
+          }
         }
       ]
     },
     {
       "acronym": "ICALP",
       "name": "International Colloquium on Automata, Languages and Programming (Track A)",
-      "homepage": "https://icalp.uj.edu.pl/home/",
+      "homepage": "https://2027.icalp.org/track-a/",
       "editions": [
         {
           "year": 2026,
@@ -475,28 +591,44 @@
           "cameraReady": "2026-05-11",
           "conferenceStart": "2026-07-07",
           "conferenceEnd": "2026-07-10",
-          "location": "Royal Holloway, University of London. Egham, United Kingdom (Co-located with PODC and SPAA)",
+          "location": "Royal Holloway, University of London, Egham, UK",
           "source": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/",
           "sourceType": "official",
-          "officialSource": "https://eatcs.org/index.php/future-icalps"
+          "officialSource": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/",
+          "fieldSources": {
+            "abstract": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/",
+            "submission": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/",
+            "notification": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/",
+            "cameraReady": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/",
+            "conferenceStart": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/",
+            "conferenceEnd": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/",
+            "location": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp/"
+          }
         },
         {
           "year": 2027,
+          "submission": "2027-02-10",
+          "notification": "2027-04-20",
           "conferenceStart": "2027-07-05",
           "conferenceEnd": "2027-07-09",
-          "location": "Jagiellonian University, Kraków, Poland",
+          "location": "Jagiellonian University, Krakow, Poland",
           "source": "https://2027.icalp.org/track-a/",
           "sourceType": "official",
           "officialSource": "https://2027.icalp.org/track-a/",
-          "submission": "2027-02-10",
-          "notification": "2027-04-20"
+          "fieldSources": {
+            "submission": "https://2027.icalp.org/track-a/",
+            "notification": "https://2027.icalp.org/track-a/",
+            "conferenceStart": "https://eatcs.org/index.php/future-icalps",
+            "conferenceEnd": "https://eatcs.org/index.php/future-icalps",
+            "location": "https://eatcs.org/index.php/future-icalps"
+          }
         }
       ]
     },
     {
       "acronym": "ESA",
       "name": "European Symposium on Algorithms",
-      "homepage": "https://algo-conference.org/esa/",
+      "homepage": "https://algo-conference.org/2027/",
       "editions": [
         {
           "year": 2026,
@@ -508,7 +640,15 @@
           "location": "L'Aquila, Italy",
           "source": "https://algo-conference.org/2026/esa/",
           "sourceType": "official",
-          "officialSource": "https://algo-conference.org/2026/esa/"
+          "officialSource": "https://algo-conference.org/2026/esa/",
+          "fieldSources": {
+            "abstract": "https://algo-conference.org/2026/esa/",
+            "submission": "https://algo-conference.org/2026/esa/",
+            "notification": "https://algo-conference.org/2026/esa/",
+            "conferenceStart": "https://drops.dagstuhl.de/entities/conference/ESA",
+            "conferenceEnd": "https://drops.dagstuhl.de/entities/conference/ESA",
+            "location": "https://algo-conference.org/2026/"
+          }
         },
         {
           "year": 2027,
